@@ -130,6 +130,7 @@ fn saturation_axes_are_excluded() {
 fn initialization_checks_motion_and_handles_inverted_imu() {
     let c = Config {
         initialization_samples: 4,
+        lidar_to_imu_translation: Vector3::new(-0.011, -0.02329, 0.04412),
         ..Config::default()
     };
     let mut lio = PointLio::new(c).unwrap();
@@ -150,6 +151,14 @@ fn initialization_checks_motion_and_handles_inverted_imu() {
         lio.push_imu(imu).unwrap();
     }
     let state = lio.state().unwrap();
+    // 整机倒置只改变世界姿态，不能再翻转雷达与内置IMU的固有外参。
+    assert!((state.orientation * (-Vector3::z()) - Vector3::z()).norm() < 1e-10);
+    assert_eq!(state.lidar_to_imu_rotation, UnitQuaternion::identity());
+    let floor = state.lidar_point_to_world(&Vector3::new(1., 0., 1.));
+    let ceiling = state.lidar_point_to_world(&Vector3::new(1., 0., -1.));
+    assert!((floor.z + 1.04412).abs() < 1e-10);
+    assert!((ceiling.z - 0.95588).abs() < 1e-10);
+    assert!((ceiling.z - floor.z - 2.).abs() < 1e-10);
     assert!((state.orientation * state.specific_force + state.gravity).norm() < 1e-8);
     assert!(
         (state
@@ -420,4 +429,94 @@ fn sparse_startup_accumulates_before_map_matching() {
         assert_eq!(out.map_points, if frame == 0 { 0 } else { 10 });
     }
     assert_eq!(lio.map_voxel_len(), 1);
+}
+
+// 未命中射线按各自采样时间输出，但不能参与匹配、建图或伪造远处回波。
+#[test]
+fn explicit_free_rays_do_not_become_lidar_hits() {
+    let mut lio = initialized(Config::default());
+    for i in 100..=120 {
+        lio.push_imu(sample(i as f64 * 0.005)).unwrap();
+    }
+    let out = lio
+        .process_scan_with_free_rays(
+            &Scan {
+                start_time: 0.5,
+                end_time: 0.6,
+                points: vec![],
+            },
+            &[
+                LidarPoint {
+                    position: Vector3::new(30., 0., 0.),
+                    offset: 0.02,
+                    intensity: 0.,
+                },
+                LidarPoint {
+                    position: Vector3::new(0., 30., 0.),
+                    offset: 0.08,
+                    intensity: 0.,
+                },
+            ],
+        )
+        .unwrap();
+    assert_eq!(out.map_points, 0);
+    assert_eq!(out.matched_points, 0);
+    assert_eq!(out.observations.point_count(), 0);
+    assert!(out.world_points.is_empty());
+    assert_eq!(out.free_rays.len(), 2);
+    assert!((out.free_rays[0].time - 0.52).abs() < 1e-12);
+    assert!((out.free_rays[1].time - 0.58).abs() < 1e-12);
+    assert_eq!(out.free_rays[0].endpoint, [30., 0., 0.]);
+}
+
+// 定位抽样外的回波仍输出真实射线；同一采样时刻不能改变定位后验或iVox。
+#[test]
+fn extra_visibility_returns_preserve_localization_and_time() {
+    let mut baseline = initialized(Config::default());
+    let mut visibility = initialized(Config::default());
+    for i in 100..=140 {
+        baseline.push_imu(sample(i as f64 * 0.005)).unwrap();
+        visibility.push_imu(sample(i as f64 * 0.005)).unwrap();
+    }
+    for frame in 0..2 {
+        let scan = Scan {
+            start_time: 0.5 + frame as f64 * 0.1,
+            end_time: 0.6 + frame as f64 * 0.1,
+            points: room()
+                .into_iter()
+                .map(|position| LidarPoint {
+                    position,
+                    offset: 0.05,
+                    intensity: 1.,
+                })
+                .collect(),
+        };
+        let extra = LidarPoint {
+            position: Vector3::new(5., 0.07, 1.),
+            offset: 0.05,
+            intensity: 1.,
+        };
+        let a = baseline.process_scan(&scan).unwrap();
+        let b = visibility
+            .process_scan_with_observation_rays(&scan, &[extra], &[])
+            .unwrap();
+        assert_eq!(a.matched_points, b.matched_points);
+        assert_eq!(a.map_points, b.map_points);
+        assert_eq!(a.world_points, b.world_points);
+        assert_eq!(a.observations.point_count(), b.observations.point_count());
+        assert_eq!(
+            b.ray_observations.point_count(),
+            b.observations.point_count() + 1
+        );
+        assert!((a.state.position - b.state.position).norm() < 1e-12);
+        assert!((a.covariance - b.covariance).norm() < 1e-12);
+        let ray = b
+            .ray_observations
+            .voxels
+            .iter()
+            .flat_map(|v| v.points.iter())
+            .find(|p| (p.endpoint[0] - 5.).abs() < 0.01 && (p.endpoint[1] - 0.07).abs() < 0.01)
+            .expect("extra measured ray");
+        assert!((ray.time - (scan.start_time + 0.05)).abs() < 1e-12);
+    }
 }

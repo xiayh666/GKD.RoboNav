@@ -35,6 +35,10 @@ pub struct ScanResult {
     pub world_points: Vec<Vector3<f64>>,
     /// All range-accepted returns grouped before localization-map thinning.
     pub observations: std::sync::Arc<map_updates::ObservationBatch>,
+    /// Explicit no-return beam limits, transformed at acquisition time; never map hits.
+    pub free_rays: Vec<map_updates::Observation>,
+    /// Measured rays including returns omitted from localization sampling.
+    pub ray_observations: std::sync::Arc<map_updates::ObservationBatch>,
     pub matched_points: usize,
     /// Actual stored returns; multiple points may share a voxel.
     pub map_points: usize,

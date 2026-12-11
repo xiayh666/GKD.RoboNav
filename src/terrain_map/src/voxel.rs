@@ -113,7 +113,11 @@ impl VoxelSnapshot {
             return None;
         }
         let voxel = self.blocks.get(&key.block())?.voxels[key.offset()];
-        (time - voxel.last_seen <= self.config.max_age).then_some(voxel)
+        (time - voxel.last_seen
+            <= self
+                .config
+                .age_at(key.center(self.config.resolution), self.center))
+        .then_some(voxel)
     }
     /// Observed non-stale cells, including zero-score unknown cells. Order unspecified.
     pub fn observed(&self) -> impl Iterator<Item = (VoxelKey, Voxel)> + '_ {
@@ -129,7 +133,32 @@ impl VoxelSnapshot {
         })
     }
     pub(crate) fn update(&mut self, frame: &Frame, pool: &rayon::ThreadPool) -> Result<(), Error> {
+        self.update_with_free_rays(frame, &[], pool)
+    }
+    pub(crate) fn update_with_free_rays(
+        &mut self,
+        frame: &Frame,
+        free: &[Ray],
+        pool: &rayon::ThreadPool,
+    ) -> Result<(), Error> {
         validate_frame(frame, &self.config)?;
+        validate_frame(
+            &Frame {
+                time: frame.time,
+                center: frame.center,
+                rays: free.to_vec(),
+            },
+            &self.config,
+        )?;
+        if frame.rays.len().saturating_add(free.len()) > self.config.max_points {
+            return Err(Error::Capacity);
+        }
+        let rays: Vec<_> = frame
+            .rays
+            .iter()
+            .map(|r| (*r, true))
+            .chain(free.iter().map(|r| (*r, false)))
+            .collect();
         if self.time.is_some_and(|t| frame.time <= t) {
             return Err(Error::NonMonotonicTime);
         }
@@ -137,13 +166,11 @@ impl VoxelSnapshot {
         // Each worker owns its evidence sets. Hash iteration order cannot alter
         // the score: one hit/miss per cell per frame, and a hit wins over misses.
         let updates = pool.install(|| {
-            frame
-                .rays
-                .par_chunks(256)
+            rays.par_chunks(256)
                 .map(|rays| {
                     let mut delta = Delta::default();
-                    for ray in rays {
-                        trace(*ray, frame.center, config, &mut delta)?;
+                    for (ray, hit) in rays {
+                        trace(*ray, *hit, frame.center, config, &mut delta)?;
                     }
                     Ok(delta)
                 })
@@ -158,24 +185,42 @@ impl VoxelSnapshot {
         if updates.cells > config.max_update_voxels {
             return Err(Error::Capacity);
         }
-        let live = |k: &VoxelKey, b: &Arc<Block>| {
-            frame.time - b.last_seen <= config.max_age && block_inside(*k, frame.center, config)
-        };
-        let mut blocks: HashSet<_> = self
-            .blocks
-            .iter()
-            .filter(|(k, b)| live(k, b))
-            .map(|(k, _)| *k)
-            .collect();
+        let mut next_blocks = self.blocks.clone();
+        next_blocks.retain(|k, b| {
+            frame.time - b.last_seen <= config.retention_age()
+                && (config.partition.is_some() || block_inside(*k, frame.center, config))
+        });
+        if config.partition.is_some() {
+            for (block_key, block) in &mut next_blocks {
+                let expired = |i: usize, v: &Voxel| {
+                    let key = VoxelKey(
+                        block_key.0 * SIDE + (i % 8) as i32,
+                        block_key.1 * SIDE + ((i / 8) % 8) as i32,
+                        block_key.2 * SIDE + (i / 64) as i32,
+                    );
+                    v.last_seen.is_finite()
+                        && frame.time - v.last_seen
+                            > config.age_at(key.center(config.resolution), frame.center)
+                };
+                if block.voxels.iter().enumerate().any(|(i, v)| expired(i, v)) {
+                    for (i, v) in Arc::make_mut(block).voxels.iter_mut().enumerate() {
+                        if expired(i, v) {
+                            *v = Voxel::default();
+                        }
+                    }
+                }
+            }
+            next_blocks.retain(|_, b| b.voxels.iter().any(|v| v.last_seen.is_finite()));
+        }
+        let mut blocks: HashSet<_> = next_blocks.keys().copied().collect();
         blocks.extend(updates.blocks.keys().copied());
         if blocks.len() > config.max_blocks {
             return Err(Error::Capacity);
         }
-        // All fallible input/capacity work completes before the state commit.
-        self.blocks.retain(|k, b| live(k, b));
+        // Work on COW blocks until all validation and capacity checks succeed.
         for (block_key, bits) in updates.blocks {
             let block = Arc::make_mut(
-                self.blocks
+                next_blocks
                     .entry(block_key)
                     .or_insert_with(|| Arc::new(Block::default())),
             );
@@ -186,8 +231,20 @@ impl VoxelSnapshot {
                     changed &= changed - 1;
                     let hit = bits.hits[word] & (1 << bit) != 0;
                     let voxel = &mut block.voxels[word * 64 + bit];
-                    if frame.time - voxel.last_seen > config.max_age {
+                    let key = VoxelKey(
+                        block_key.0 * SIDE + ((word * 64 + bit) % 8) as i32,
+                        block_key.1 * SIDE + (((word * 64 + bit) / 8) % 8) as i32,
+                        block_key.2 * SIDE + ((word * 64 + bit) / 64) as i32,
+                    );
+                    if frame.time - voxel.last_seen
+                        > config.age_at(key.center(config.resolution), frame.center)
+                    {
                         voxel.evidence = 0;
+                    }
+                    // A fresh return must become an obstacle immediately, even
+                    // after many free observations. Free history is not a veto.
+                    if hit {
+                        voxel.evidence = voxel.evidence.max(0);
                     }
                     voxel.evidence = (voxel.evidence + if hit { 2 } else { -1 }).clamp(-8, 8);
                     voxel.last_seen = frame.time;
@@ -195,6 +252,7 @@ impl VoxelSnapshot {
             }
             block.last_seen = frame.time;
         }
+        self.blocks = next_blocks;
         self.center = frame.center;
         self.time = Some(frame.time);
         self.version += 1;
@@ -249,7 +307,7 @@ fn key(p: Point3, resolution: f64) -> Result<VoxelKey, Error> {
 }
 fn inside(key: VoxelKey, center: Point3, c: &Config) -> bool {
     let p = key.center(c.resolution);
-    (0..3).all(|i| (p[i] - center[i]).abs() <= c.half_extent[i])
+    c.partition.is_some() || (0..3).all(|i| (p[i] - center[i]).abs() <= c.half_extent[i])
 }
 fn block_inside(key: VoxelKey, center: Point3, c: &Config) -> bool {
     let p = key.axes().map(|v| (f64::from(v) * 8. + 4.) * c.resolution);
@@ -267,7 +325,7 @@ fn validate_frame(f: &Frame, c: &Config) -> Result<(), Error> {
     Ok(())
 }
 
-fn trace(ray: Ray, center: Point3, c: &Config, delta: &mut Delta) -> Result<(), Error> {
+fn trace(ray: Ray, hit: bool, center: Point3, c: &Config, delta: &mut Delta) -> Result<(), Error> {
     let direction: Point3 = std::array::from_fn(|i| ray.endpoint[i] - ray.origin[i]);
     let distance = direction.iter().map(|x| x * x).sum::<f64>().sqrt();
     let clipped = distance > c.max_range;
@@ -307,7 +365,7 @@ fn trace(ray: Ray, center: Point3, c: &Config, delta: &mut Delta) -> Result<(), 
         let cell = VoxelKey(axes[0], axes[1], axes[2]);
         if cell == end {
             if inside(cell, center, c) {
-                if clipped {
+                if clipped || !hit {
                     delta.insert(cell, false);
                 } else {
                     delta.insert(cell, true);
@@ -324,7 +382,7 @@ fn trace(ray: Ray, center: Point3, c: &Config, delta: &mut Delta) -> Result<(), 
         // before stepping beyond the measured segment.
         if minimum >= 1.0 - 1e-12 {
             if inside(end, center, c) {
-                if clipped {
+                if clipped || !hit {
                     delta.insert(end, false);
                 } else {
                     delta.insert(end, true);

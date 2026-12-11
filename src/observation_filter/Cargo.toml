@@ -1,0 +1,10 @@
+[package]
+name = "observation-filter"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "BSD-3-Clause"
+description = "ROS-independent outlier rejection for voxel-grouped observation batches"
+
+[dependencies]
+map-updates = { path = "../map_updates" }

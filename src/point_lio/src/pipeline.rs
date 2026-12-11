@@ -165,10 +165,47 @@ impl PointLio {
         Ok(())
     }
 
+    /// Non-committing preview: the last scan-corrected state propagated through
+    /// every buffered IMU sample newer than it. Neither the filter nor the IMU
+    /// queue changes, so the next process_scan result is unaffected. Used for
+    /// IMU-rate odometry between LiDAR frames (upstream's
+    /// publish_odometry_without_downsample).
+    pub fn predict_latest(&self) -> Result<(State, Covariance), Error> {
+        let filter = self.filter.as_ref().ok_or(Error::NotInitialized)?;
+        let last = self.last_imu_time.ok_or(Error::NeedMoreImu)?;
+        let mut next = filter.clone();
+        if last > next.state.time {
+            let (mut consumed, mut rejected) = (0, 0);
+            self.advance(&mut next, last, &mut consumed, &mut rejected)?;
+        }
+        Ok((next.state, next.covariance))
+    }
+
     /// Requires IMU coverage through end_time. Invalid/waiting scans leave all
     /// state untouched and can be retried after more IMU arrives. Numerical
     /// failures also roll back filter/queue; map commits only after success.
     pub fn process_scan(&mut self, scan: &Scan) -> Result<ScanResult, Error> {
+        self.process_scan_with_free_rays(scan, &[])
+    }
+
+    /// Trusted sensor beam limits are propagated in time but never used for
+    /// matching, localization-map insertion, or occupied observations.
+    pub fn process_scan_with_free_rays(
+        &mut self,
+        scan: &Scan,
+        free_rays: &[crate::LidarPoint],
+    ) -> Result<ScanResult, Error> {
+        self.process_scan_with_observation_rays(scan, &[], free_rays)
+    }
+
+    /// Additional measured returns retain their acquisition-time poses for
+    /// visibility integration, without changing matching or iVox insertion.
+    pub fn process_scan_with_observation_rays(
+        &mut self,
+        scan: &Scan,
+        additional_hits: &[crate::LidarPoint],
+        free_rays: &[crate::LidarPoint],
+    ) -> Result<ScanResult, Error> {
         let filter = self.filter.as_ref().ok_or(Error::NotInitialized)?;
         if !scan.start_time.is_finite()
             || !scan.end_time.is_finite()
@@ -182,7 +219,7 @@ impl PointLio {
         if scan.end_time <= filter.state.time {
             return Err(Error::NonMonotonicTime);
         }
-        for p in &scan.points {
+        for p in scan.points.iter().chain(additional_hits).chain(free_rays) {
             if !p.offset.is_finite()
                 || p.offset < 0.0
                 || scan.start_time + p.offset > scan.end_time + 1e-9
@@ -214,8 +251,24 @@ impl PointLio {
                 let range = p.position.norm();
                 range >= self.config.min_range && range <= self.config.max_range
             })
+            .map(|p| (p, true, true))
+            .chain(
+                additional_hits
+                    .iter()
+                    .filter(|p| {
+                        let range = p.position.norm();
+                        range >= self.config.min_range && range <= self.config.max_range
+                    })
+                    .map(|p| (p, true, false)),
+            )
+            .chain(
+                free_rays
+                    .iter()
+                    .filter(|p| p.position.norm() > 0.)
+                    .map(|p| (p, false, false)),
+            )
             .collect();
-        points.sort_by(|a, b| a.offset.total_cmp(&b.offset));
+        points.sort_by(|a, b| a.0.offset.total_cmp(&b.0.offset));
 
         // Work on a filter copy and read the queue by index. No partial commits.
         let mut next = filter.clone();
@@ -224,12 +277,14 @@ impl PointLio {
         let mut matched = 0;
         let mut world_points = Vec::with_capacity(points.len());
         let mut observed_points = Vec::with_capacity(points.len());
+        let mut ray_points = Vec::with_capacity(points.len());
+        let mut free_observations = Vec::with_capacity(free_rays.len());
         let mut neighbors = Vec::with_capacity(points.len());
         let mut index = 0;
         while index < points.len() {
             let begin = index;
-            let offset = points[index].offset;
-            while index < points.len() && points[index].offset == offset {
+            let offset = points[index].0.offset;
+            while index < points.len() && points[index].0.offset == offset {
                 index += 1;
             }
             self.advance(
@@ -240,7 +295,10 @@ impl PointLio {
             )?;
             let group = &points[begin..index];
             let mut observations = Vec::with_capacity(group.len());
-            for point in group {
+            for (point, _, localize) in group {
+                if !localize {
+                    continue;
+                }
                 let world = next.state.lidar_point_to_world(&point.position);
                 let nearby = self.map.closest(world, self.config.neighbor_radius);
                 if let Some((normal, offset)) =
@@ -251,15 +309,23 @@ impl PointLio {
                 neighbors.push(nearby);
             }
             matched += next.observe_planes(&observations, &self.config)?;
-            for point in group {
+            for (point, hit, localize) in group {
                 let world = next.state.lidar_point_to_world(&point.position);
                 let origin = next.state.lidar_point_to_world(&Vector3::zeros());
-                observed_points.push(Observation {
+                let observation = Observation {
                     time: scan.start_time + point.offset,
                     origin: [origin.x, origin.y, origin.z],
                     endpoint: [world.x, world.y, world.z],
-                });
-                world_points.push(world);
+                };
+                if *hit {
+                    ray_points.push(observation);
+                    if *localize {
+                        observed_points.push(observation);
+                        world_points.push(world);
+                    }
+                } else {
+                    free_observations.push(observation);
+                }
             }
         }
         self.advance(&mut next, scan.end_time, &mut consumed, &mut rejected)?;
@@ -288,6 +354,17 @@ impl PointLio {
             )
             .map_err(|_| Error::InvalidScan)?,
         );
+        let ray_observations = Arc::new(
+            ObservationBatch::from_points(
+                self.observation_reset(),
+                scan.start_time,
+                scan.end_time,
+                observations.pose,
+                self.config.voxel_size,
+                ray_points,
+            )
+            .map_err(|_| Error::InvalidScan)?,
+        );
         if self.map.voxels() == 0 {
             self.initial_map_points.extend_from_slice(&world_points);
             if self.initial_map_points.len() >= self.config.initial_map_min_points {
@@ -304,6 +381,8 @@ impl PointLio {
             state: next.state.clone(),
             covariance: next.covariance,
             world_points,
+            free_rays: free_observations,
+            ray_observations,
             matched_points: matched,
             map_points: self.map.len(),
             map_voxels: self.map.voxels(),

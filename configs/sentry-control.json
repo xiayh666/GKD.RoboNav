@@ -1,0 +1,9 @@
+{
+  "control_port": 11451,
+  "navigation_port": 11456,
+  "feedback_bus": "can0",
+  "yaw_feedback_id": 517,
+  "encoder_counts": 8192,
+  "motor_ratio": 1.0,
+  "yaw_zero_rad": 0.0
+}

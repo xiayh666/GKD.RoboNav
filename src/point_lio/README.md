@@ -1,5 +1,7 @@
 # Point-LIO Rust
 
+> 当前构建和运行入口已切为原生Cargo，见[项目说明](../../README.md)。旧colcon/ROS适配及显示说明仅为历史，相关胶水代码保存在legacy/ros2。
+
 基于作者 [hku-mars/Point-LIO](https://github.com/hku-mars/Point-LIO)
 的 Rust 重写，参考提交 `4b86a469eb5572e70ed575af25b5f15dd06e8e3c`。
 不依赖 ROS、PCL、Python、C++ 或 FFI，仅使用 Rust `nalgebra`。

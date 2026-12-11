@@ -1,0 +1,28 @@
+# Overrides for the Webots simulation (loaded after point_lio.yaml / terrain_map.yaml).
+# Values come from ~/webots/Template/worlds/world.wbt.
+point_lio:
+  ros__parameters:
+    use_sim_time: true
+    point_stride: 1 # webots_sensor_bridge already thins the cloud.
+    # Simulated Lidar (maxRange 15) and Gyro/Accelerometer share one pose and orientation.
+    lidar_to_imu_translation: [0.0, 0.0, 0.0]
+    lidar_to_imu_quaternion: [0.0, 0.0, 0.0, 1.0]
+    min_range: 0.5
+    max_range: 15.0
+    observation_filter:
+      # Simulated LiDAR is level, 0.65 m above the ground (worlds/world_omni.wbt).
+      lidar_mount:
+        translation: [0.0, 0.0, 0.65]
+        quaternion: [0.0, 0.0, 0.0, 1.0]
+      ground_height: 0.05
+      ceiling_height: 10.0
+    terrain:
+      max_range: 15.0
+      # Omni chassis from worlds/world_omni.wbt: wheel centres at +-0.2 m, radius 0.0762 m.
+      # Sensors are 0.574 m above the wheel axle, so the IMU is 0.65 m above the ground.
+      robot_parameters_are_examples: false
+      robot:
+        length: 0.55
+        width: 0.55
+        height: 0.7
+        imu_height: 0.65

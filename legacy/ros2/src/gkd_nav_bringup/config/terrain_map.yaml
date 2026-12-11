@@ -1,0 +1,69 @@
+point_lio:
+  ros__parameters:
+    # Outlier rejection between Point-LIO and terrain_map (src/observation_filter).
+    # A 0.3 m voxel (Point-LIO voxel_size) is forwarded only if it held at least
+    # min_voxel_points returns in a scan, in at least min_frames of the last window_frames
+    # scans. Defaults are estimates, not tuned on a real MID-360. enabled: false = off.
+    observation_filter:
+      enabled: true
+      min_voxel_points: 2
+      window_frames: 5
+      min_frames: 3
+      max_tracked_voxels: 200000
+      # Height cut before terrain_map. Heights are measured from the robot's ground
+      # (robot frame: origin on the ground under the robot, x forward, z up).
+      # lidar_mount is the pose of the LiDAR (the MID-360 with its IMU) in that frame.
+      # It is NOT lidar_to_imu_*, which is the offset inside the sensor. A tilted LiDAR
+      # goes into quaternion (x y z w). Keep lidar_mount.translation z equal to
+      # terrain.robot.imu_height. The values below are placeholders: set them to the real mount.
+      lidar_mount:
+        translation: [0.0, 0.0, 0.8]
+        quaternion: [0.0, 0.0, 0.0, 1.0]
+      # Points below ground_height / above ceiling_height (metres, robot ground) are dropped
+      # before terrain_map. Both only affect terrain_map, not Point-LIO registration.
+      # A ground_height above the floor removes the floor too, so every cell becomes unknown.
+      ground_height: -1000.0
+      ceiling_height: 1000.0
+    terrain:
+      resolution: 0.15 # Optional ray occupancy, metres.
+      half_extent: [8.0, 8.0, 4.0]
+      max_age: 5.0 # Evidence expiry -> unknown, not dynamic obstacle clearing.
+      max_range: 20.0
+      integrate_rays: true # Needed to establish observed body-volume free space.
+      cpu_threads: 2
+      input_capacity: 4
+      max_surface_voxels: 50000
+      max_surface_samples_per_voxel: 64
+      cell_size: 0.25
+      layer_gap: 0.12
+      ground_band: 0.08
+      min_points: 6
+      min_planar_spread: 0.01
+      max_support_slope_deg: 60.0
+      max_analysis_samples: 1000000
+      max_samples_per_column: 4096
+      analysis_period: 1.0 # Seconds; separate from the 10Hz LIO loop.
+      max_input_age: 2.0 # Withdraw old visualization after input loss.
+      display_radius: 5.0
+      max_display_voxels: 40000
+      max_occupancy_voxels: 60000  # ray occupancy map (Free/Occupied/Unknown) in RViz, nearest first
+      # 2D grid for Nav2 (/terrain_map/grid, odom frame, centred on the robot). 100 where a
+      # live observation exists, else 0. No inflation, no floor fit, never -1 (unknown).
+      # Which points count is set by observation_filter.ground_height / ceiling_height.
+      # size and resolution are estimates for a first test, not tuned values.
+      grid:
+        size: [10.0, 10.0]
+        resolution: 0.05
+      # EXAMPLE dimensions: replace with the actual chassis and mount height.
+      # imu_height is IMU above supporting ground, not LiDAR above base_link.
+      robot_parameters_are_examples: true
+      robot:
+        length: 0.60
+        width: 0.60
+        height: 1.00
+        imu_height: 0.80
+        safety_margin: 0.05
+        max_step: 0.08
+        max_slope_deg: 20.0
+        max_roughness: 0.03
+        layer_tolerance: 0.35

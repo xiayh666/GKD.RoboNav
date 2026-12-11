@@ -1,0 +1,27 @@
+point_lio:
+  ros__parameters:
+    # Local gravity-aligned odometry of the built-in IMU, not the chassis base_link.
+    odom_frame: odom
+    imu_frame: lio_imu
+    lidar_frame: livox_frame
+    acceleration_scale: 9.81 # This official driver publishes acceleration in g.
+    path_capacity: 3000 # Last ~5 minutes at 10Hz; published at 2Hz.
+    point_stride: 2 # MID-360 ~20k points/frame; keep acquisition times of selected points.
+    min_range: 0.5
+    max_range: 30.0
+    voxel_size: 0.3
+    filter_size_map: 0.3
+    map_capacity: 100000
+    min_matches: 20
+    # Process noise of the angular-velocity and specific-force states (author's Livox
+    # configs avia/horizon: gyr_cov_output 1000, acc_cov_output 500). The library
+    # default of 0.1 makes the angular-velocity estimate lag the gyro by ~0.3 s.
+    gyro_process_variance: 1000.0
+    accel_process_variance: 500.0
+    scan_queue_capacity: 2
+    imu_queue_capacity: 4000
+    # p_imu = R * p_lidar + t; same axes, IMU at [11,23.29,-44.12]mm in LiDAR.
+    # Whole-sensor upside-down mounting is handled by gravity initialization.
+    # These intrinsic LiDAR/IMU extrinsics must not be flipped for that mounting.
+    lidar_to_imu_translation: [-0.011, -0.02329, 0.04412]
+    lidar_to_imu_quaternion: [0.0, 0.0, 0.0, 1.0]

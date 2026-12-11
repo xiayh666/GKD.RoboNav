@@ -1,7 +1,9 @@
 # terrain_map
 
+> 当前构建和运行入口已切为原生Cargo，见[项目说明](../../README.md)。旧colcon/ROS适配及显示说明仅为历史，相关胶水代码保存在legacy/ros2。
+
 纯 Rust 在线地形地图库，Cargo 包名 `terrain-map`，无 ROS 类型或 ament 依赖。
-目前完成上游观测增量接入、独立表面几何视图、可选射线占据地图、Tokio 运行层与人工标注管理。地面特征、自动隧道识别、机器人通行性和导航栅格仍待实现，不能将当前输出直接当作导航通行结论。
+目前完成上游观测增量接入、独立表面几何视图、可选射线占据地图、Tokio运行层、人工标注、多层地形几何与配置化车体碰撞查询。结果区分Blocked/Unknown/Traversable；未观测到障碍不等于自由。现已通过独立桥接层支持实时RViz验收，核心库仍无ROS依赖；Nav2适配与动态障碍清除尚未实现。
 
 ## 已实现架构
 
@@ -74,7 +76,7 @@ colcon build
 只编译本库可追加 `--packages-select terrain_map`。默认产物位于 `build/terrain_map/cargo/release/libterrain_map.rlib`。
 CMake 安装仅包含此说明；Rust 消费方仍使用 Cargo path 依赖。`TERRAIN_MAP_CARGO_PROFILE` / `TERRAIN_MAP_CARGO_TARGET_DIR` 可控制构建配置和缓存目录。
 
-设计与验证记录见 [doc/terrain-map](../../doc/terrain-map/design.md)。已确定的后续需求：全向轮底盘的净空/台阶分析，以及“有顶、有两侧墙且连续延伸”的隧道自动识别；隧道即使几何可通过也禁止通行，同时支持人工提示与强制禁行区域。
+设计与验证记录见 [doc/terrain-map](../../doc/terrain-map/design.md)。当前场地机器人高于低通道，按普通墙体/净空碰撞统一处理，不需要隧道形状识别；人工Forbidden仍独立生效。
 
 ## Point-LIO连接示例
 
@@ -83,7 +85,38 @@ cargo run --release --locked -p terrain-map --example lio_connection
 ```
 
 该合成示例在单线程Tokio调度器上运行，Point-LIO计算放入spawn_blocking，结果通过Arc和有界通道送入地形模块。
-配置iVox只保留5格，地形视图仍能独立积累49、91、133格，验证定位缓存淘汰不等于环境消失。尚未接入实际ROS传感器，也未实现地形/隧道分析。
+配置iVox只保留5格，地形视图仍能独立积累49、91、133格，验证定位缓存淘汰不等于环境消失。该示例尚未接入实际ROS传感器；多层几何与通行分析见下文。
 
 异步人工区域命令会校验会话。UI请用`upsert_annotation_in_session` / `remove_annotation_in_session`传入所展示快照的session，避免队列处理期间Reset造成坐标错用。默认接口捕获实际提交时latest会话，不能替代UI版本关联。每个Mapper保留至多1024个生产源的最大epoch，迟到旧源Reset被拒绝。
 本阶段验证见[观测接口报告](../../doc/terrain-map/observation-interface.md)。
+
+## 地形几何与通行查询
+
+```sh
+cargo run --release --locked -p terrain-map --example terrain_analysis
+```
+
+该合成低通道示例通过Tokio命令提交观测并分析，顶棚2m、示例机器人高度2.3m，输出LowClearance/BodyObstacle。示例尺寸不是底盘默认值。
+
+- `AnalysisConfig`：水平分析格分辨率、高度分层间隙、最少采样数、平面退化阈值、地面容差和分析预算。
+- `RobotConfig`：长、宽、高、IMU安装高度、安全裕量、最大台阶/坡度/粗糙度、支撑层关联容差；均显式配置，单位米/弧度。修改机器人参数不会重建原始观测地图。
+- 同步 `mapper.analyze(config, robot)`；异步 `handle.analyze(config, robot).await`，通过原有有界FIFO调度到blocking任务，复用私有Rayon池，分析不推进地图版本。
+- `TerrainSnapshot.columns`保留同一XY位置多个表面层，包含高度、法向、坡度、正交平面残差和实际观测时间。采样不足或退化返回未知，不强行视作地面。
+- `assess([x,y,ground_z])`按指定支撑层检查足迹，`assess_at_pose()`用IMU高度配置推算支撑层。足迹采用矩形外接圆，覆盖所有偏航角，较实际矩形保守。
+- 墙体按普通车体碰撞处理；低顶按当地支撑面以上高度判断；连续斜坡与台阶在相邻平面边界比较，不把坡面高度增长当台阶。
+- `Blocked`保留Slope/Roughness/Step/LowClearance/BodyObstacle/ManualForbidden原因；缺地面、足迹支持或车体体积自由证据返回Unknown。只有射线地图明确覆盖整个车体体积且几何合格才可能Traversable，默认关闭射线积分时不会仅凭平整点云放行。
+- `source_revision/session/time`标识源地图，使用前通过`is_current(&map)`检查。历史Arc仍可读，不能作为新会话的当前结果。分析时保留逐点Observation，不抹去动态更新所需的时间与射线起点。
+- 每次分析受max_columns/max_samples/max_samples_per_column及车体体素查询预算限制，超限返回Capacity，不截断为伪完整结果。当前是显式分析请求，不隐式每帧重算。
+
+当前表面仍按TTL/窗口维护，尚无射线主动清除旧几何。不要把现有TTL或可选占据积分当作已解决动态残影；后续地形后处理到Nav2的分层、清除与更新协议见[动态环境设计](../../doc/terrain-map/dynamic-obstacles.md)。
+
+## 实时RViz验收
+
+加载容器`install/setup.bash`后运行`ros2 launch gkd_nav_bringup terrain_map.launch.py`。
+桥接直接转交Point-LIO原生观测Arc；有界融合、周期分析、显示预算、重置及停更撤销由Rust后台服务处理，C++仅发布PointCloud2/MarkerArray。界面标明示例尺寸，先调整实际配置；三态与话题解释见[验收说明](../../doc/terrain-map/rviz.md)。
+
+### 主动清除旧几何
+
+设置`Config.integrate_observation_rays = true`后，真实逐点射线累积的本批自由证据可撤销旧表面样本；二维命中投影随快照重建。长期静止不永久固化，遮挡后方不会清除，TTL过期仍是未知。新命中立即恢复占据，人工禁行独立保留。占据分辨率决定清除粒度，当前没有额外端点安全带，尚需真实噪声输入验证。默认仍关闭，robonav运行链尚未启用；这不改变命中投影0值“无命中”的既有语义。
+
+确定性回归：`cargo test --release -p terrain-map --test clearing`。不依赖Arena或ROS。

@@ -3,7 +3,7 @@ use crate::{Ray, StreamStatus, SurfaceSnapshot};
 use map_updates::{MapUpdate, SessionId};
 use std::sync::Arc;
 
-/// A complete consistent state, not a delta. Geometry analysis is not yet present.
+/// A complete consistent state, not a delta. Analysis is explicitly requested.
 #[derive(Clone)]
 pub struct MapSnapshot {
     pub revision: u64,
@@ -35,6 +35,14 @@ pub struct Mapper {
 }
 
 impl Mapper {
+    /// Read-only analysis on the current committed revision, reusing our CPU pool.
+    pub fn analyze(
+        &self,
+        config: crate::AnalysisConfig,
+        robot: crate::RobotConfig,
+    ) -> Result<Arc<crate::TerrainSnapshot>, Error> {
+        crate::TerrainSnapshot::build(self.snapshot(), config, robot, &self.pool)
+    }
     pub fn new(config: Config) -> Result<Self, Error> {
         config.validate()?;
         let pool = rayon::ThreadPoolBuilder::new()
@@ -62,6 +70,54 @@ impl Mapper {
     }
     /// Primary input. Reset is explicit; gaps invalidate geometry and require resync.
     pub fn apply_update(&mut self, update: &MapUpdate) -> Result<Arc<MapSnapshot>, Error> {
+        self.apply_with_rays(update, None, &[])
+    }
+
+    /// Geometry may be filtered; free-space evidence must retain valid raw rays.
+    /// Both batches must describe the same acquisition and producer sequence.
+    pub fn apply_observations_with_rays(
+        &mut self,
+        geometry: Arc<map_updates::ObservationBatch>,
+        rays: &map_updates::ObservationBatch,
+    ) -> Result<Arc<MapSnapshot>, Error> {
+        self.apply_observations_with_free_rays(geometry, rays, &[])
+    }
+
+    pub fn apply_observations_with_free_rays(
+        &mut self,
+        geometry: Arc<map_updates::ObservationBatch>,
+        rays: &map_updates::ObservationBatch,
+        free: &[map_updates::Observation],
+    ) -> Result<Arc<MapSnapshot>, Error> {
+        rays.validate().map_err(|_| Error::InvalidUpdate)?;
+        if free.len() > self.config.max_points
+            || free.iter().any(|p| {
+                !p.time.is_finite()
+                    || p.time < rays.start_time - 1e-9
+                    || p.time > rays.end_time + 1e-9
+            })
+        {
+            return Err(Error::InvalidUpdate);
+        }
+        if geometry.session != rays.session
+            || geometry.sequence != rays.sequence
+            || geometry.start_time != rays.start_time
+            || geometry.end_time != rays.end_time
+            || geometry.pose.position != rays.pose.position
+            || geometry.pose.orientation != rays.pose.orientation
+            || geometry.resolution != rays.resolution
+        {
+            return Err(Error::InvalidUpdate);
+        }
+        self.apply_with_rays(&MapUpdate::Observations(geometry), Some(rays), free)
+    }
+
+    fn apply_with_rays(
+        &mut self,
+        update: &MapUpdate,
+        rays: Option<&map_updates::ObservationBatch>,
+        free: &[map_updates::Observation],
+    ) -> Result<Arc<MapSnapshot>, Error> {
         match update {
             MapUpdate::Reset(reset) => {
                 let next = self.surfaces.reset(*reset, &self.config)?;
@@ -74,7 +130,7 @@ impl Mapper {
                 self.map = VoxelSnapshot::new(self.config.clone());
             }
             MapUpdate::Observations(batch) => {
-                let next = match self.surfaces.prepare(batch, &self.config) {
+                let mut next = match self.surfaces.prepare(batch, &self.config) {
                     Ok(next) => next,
                     Err(Error::SequenceGap { expected, received }) => {
                         self.surfaces.invalidate(expected, received);
@@ -85,10 +141,11 @@ impl Mapper {
                     Err(error) => return Err(error),
                 };
                 if self.config.integrate_observation_rays {
+                    let ray_batch = rays.unwrap_or(batch);
                     let frame = Frame {
                         time: batch.end_time,
                         center: batch.pose.position,
-                        rays: batch
+                        rays: ray_batch
                             .voxels
                             .iter()
                             .flat_map(|v| v.points.iter())
@@ -98,7 +155,17 @@ impl Mapper {
                             })
                             .collect(),
                     };
-                    self.map.update(&frame, &self.pool)?;
+                    let free: Vec<_> = free
+                        .iter()
+                        .map(|p| Ray {
+                            origin: p.origin,
+                            endpoint: p.endpoint,
+                        })
+                        .collect();
+                    self.map.update_with_free_rays(&frame, &free, &self.pool)?;
+                    // No fallible work after occupancy commits: revoke geometry
+                    // before publishing one consistent map/surface revision.
+                    next.clear_observed_free(&self.map, ray_batch);
                 }
                 self.surfaces = next;
             }

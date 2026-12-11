@@ -50,3 +50,13 @@ venv/
 Thumbs.db
 
 # Curated CSV fixtures and validation logs under doc/ are intentionally tracked.
+
+# Third-party ROS sources fetched by vcs (see deps.repos)
+/deps/
+
+# Isolated offline SAC training dependencies and generated checkpoints
+.venv-sac-training/
+training-runs/
+
+# Local snapshots of uncommitted navigation experiments
+/doc/native-navigation/results/before-mppi-rollback-*/

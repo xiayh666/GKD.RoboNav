@@ -1,0 +1,122 @@
+[patch.crates-io.livox_ros_driver2]
+path = "/workspace/GKD.RoboNav/install/livox_ros_driver2/share/livox_ros_driver2/rust"
+
+[patch.crates-io.rclrs]
+path = "/workspace/GKD.RoboNav/install/rclrs/share/rclrs/rust"
+
+[patch.crates-io.rosidl_runtime_rs]
+path = "/workspace/GKD.RoboNav/install/rosidl_runtime_rs/share/rosidl_runtime_rs/rust"
+
+[patch.crates-io.shape_msgs]
+path = "/opt/ros/jazzy/share/shape_msgs/rust"
+
+[patch.crates-io.pendulum_msgs]
+path = "/opt/ros/jazzy/share/pendulum_msgs/rust"
+
+[patch.crates-io.vision_msgs]
+path = "/opt/ros/jazzy/share/vision_msgs/rust"
+
+[patch.crates-io.marine_acoustic_msgs]
+path = "/opt/ros/jazzy/share/marine_acoustic_msgs/rust"
+
+[patch.crates-io.pcl_msgs]
+path = "/opt/ros/jazzy/share/pcl_msgs/rust"
+
+[patch.crates-io.action_tutorials_interfaces]
+path = "/opt/ros/jazzy/share/action_tutorials_interfaces/rust"
+
+[patch.crates-io.geometry_msgs]
+path = "/opt/ros/jazzy/share/geometry_msgs/rust"
+
+[patch.crates-io.visualization_msgs]
+path = "/opt/ros/jazzy/share/visualization_msgs/rust"
+
+[patch.crates-io.diagnostic_msgs]
+path = "/opt/ros/jazzy/share/diagnostic_msgs/rust"
+
+[patch.crates-io.logging_demo]
+path = "/opt/ros/jazzy/share/logging_demo/rust"
+
+[patch.crates-io.map_msgs]
+path = "/opt/ros/jazzy/share/map_msgs/rust"
+
+[patch.crates-io.tf2_msgs]
+path = "/opt/ros/jazzy/share/tf2_msgs/rust"
+
+[patch.crates-io.nav_msgs]
+path = "/opt/ros/jazzy/share/nav_msgs/rust"
+
+[patch.crates-io.actuator_msgs]
+path = "/opt/ros/jazzy/share/actuator_msgs/rust"
+
+[patch.crates-io.composition_interfaces]
+path = "/opt/ros/jazzy/share/composition_interfaces/rust"
+
+[patch.crates-io.type_description_interfaces]
+path = "/opt/ros/jazzy/share/type_description_interfaces/rust"
+
+[patch.crates-io.actionlib_msgs]
+path = "/opt/ros/jazzy/share/actionlib_msgs/rust"
+
+[patch.crates-io.std_msgs]
+path = "/opt/ros/jazzy/share/std_msgs/rust"
+
+[patch.crates-io.rmw_dds_common]
+path = "/opt/ros/jazzy/share/rmw_dds_common/rust"
+
+[patch.crates-io.builtin_interfaces]
+path = "/opt/ros/jazzy/share/builtin_interfaces/rust"
+
+[patch.crates-io.theora_image_transport]
+path = "/opt/ros/jazzy/share/theora_image_transport/rust"
+
+[patch.crates-io.action_msgs]
+path = "/opt/ros/jazzy/share/action_msgs/rust"
+
+[patch.crates-io.example_interfaces]
+path = "/opt/ros/jazzy/share/example_interfaces/rust"
+
+[patch.crates-io.lifecycle_msgs]
+path = "/opt/ros/jazzy/share/lifecycle_msgs/rust"
+
+[patch.crates-io.stereo_msgs]
+path = "/opt/ros/jazzy/share/stereo_msgs/rust"
+
+[patch.crates-io.sensor_msgs]
+path = "/opt/ros/jazzy/share/sensor_msgs/rust"
+
+[patch.crates-io.trajectory_msgs]
+path = "/opt/ros/jazzy/share/trajectory_msgs/rust"
+
+[patch.crates-io.ros_gz_interfaces]
+path = "/opt/ros/jazzy/share/ros_gz_interfaces/rust"
+
+[patch.crates-io.simulation_interfaces]
+path = "/opt/ros/jazzy/share/simulation_interfaces/rust"
+
+[patch.crates-io.rosbag2_interfaces]
+path = "/opt/ros/jazzy/share/rosbag2_interfaces/rust"
+
+[patch.crates-io.turtlesim]
+path = "/opt/ros/jazzy/share/turtlesim/rust"
+
+[patch.crates-io.rcl_interfaces]
+path = "/opt/ros/jazzy/share/rcl_interfaces/rust"
+
+[patch.crates-io.rosgraph_msgs]
+path = "/opt/ros/jazzy/share/rosgraph_msgs/rust"
+
+[patch.crates-io.unique_identifier_msgs]
+path = "/opt/ros/jazzy/share/unique_identifier_msgs/rust"
+
+[patch.crates-io.service_msgs]
+path = "/opt/ros/jazzy/share/service_msgs/rust"
+
+[patch.crates-io.std_srvs]
+path = "/opt/ros/jazzy/share/std_srvs/rust"
+
+[patch.crates-io.statistics_msgs]
+path = "/opt/ros/jazzy/share/statistics_msgs/rust"
+
+[patch.crates-io.gps_msgs]
+path = "/opt/ros/jazzy/share/gps_msgs/rust"

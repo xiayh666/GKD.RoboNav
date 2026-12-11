@@ -1,0 +1,20 @@
+[package]
+name = "point_lio_ros"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "BSD-3-Clause"
+description = "rclrs node: Livox CustomMsg/IMU to Point-LIO odometry, TF, terrain display"
+
+[[bin]]
+name = "point_lio_node"
+path = "src/main.rs"
+
+[dependencies]
+point-lio = { path = "../point_lio" }
+terrain-map = { path = "../terrain_map" }
+observation-filter = { path = "../observation_filter" }
+nalgebra = "0.33"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+rclrs = "0.8"
+ros-env = "0.3"

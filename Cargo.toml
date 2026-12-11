@@ -1,3 +1,4 @@
 [workspace]
-members = ["src/point_lio", "src/terrain_map", "src/map_updates", "src/point_lio_bridge"]
+members = ["src/point_lio", "src/terrain_map", "src/map_updates", "src/observation_filter", "src/robonav"]
+exclude = ["legacy/ros2/src/point_lio_ros", "legacy/ros2/src/point_lio_bridge"]
 resolver = "2"

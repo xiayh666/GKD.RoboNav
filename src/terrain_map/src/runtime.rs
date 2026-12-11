@@ -13,6 +13,11 @@ enum Operation {
 }
 enum Command {
     Apply(Operation, Reply),
+    Analyze(
+        crate::AnalysisConfig,
+        crate::RobotConfig,
+        oneshot::Sender<Result<Arc<crate::TerrainSnapshot>, Error>>,
+    ),
     Shutdown,
 }
 
@@ -43,6 +48,20 @@ pub struct MapHandle {
     max_points: usize,
 }
 impl MapHandle {
+    /// Ordered with updates/annotations. CPU work runs off the Tokio executor.
+    /// The result retains its source revision; no implicit per-frame recomputation.
+    pub async fn analyze(
+        &self,
+        config: crate::AnalysisConfig,
+        robot: crate::RobotConfig,
+    ) -> Result<Arc<crate::TerrainSnapshot>, Error> {
+        let (tx, rx) = oneshot::channel();
+        self.tx
+            .send(Command::Analyze(config, robot, tx))
+            .await
+            .map_err(|_| Error::Closed)?;
+        rx.await.map_err(|_| Error::Closed)?
+    }
     pub fn subscribe(&self) -> watch::Receiver<Arc<MapSnapshot>> {
         self.latest.clone()
     }
@@ -199,6 +218,16 @@ impl TerrainRuntime {
             while let Some(command) = rx.recv().await {
                 match command {
                     Command::Shutdown => rx.close(),
+                    Command::Analyze(config, robot, reply) => {
+                        let (returned, result) = tokio::task::spawn_blocking(move || {
+                            let result = mapper.analyze(config, robot);
+                            (mapper, result)
+                        })
+                        .await
+                        .map_err(|e| Error::Worker(e.to_string()))?;
+                        mapper = returned;
+                        let _ = reply.send(result);
+                    }
                     Command::Apply(operation, reply) => {
                         let (returned, result, published) =
                             tokio::task::spawn_blocking(move || {

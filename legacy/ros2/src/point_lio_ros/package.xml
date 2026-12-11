@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>point_lio_ros</name>
+  <version>0.1.0</version>
+  <description>Rust (rclrs) ROS 2 node for the native Rust Point-LIO core and terrain map</description>
+  <maintainer email="3185979303@qq.com">xiayh</maintainer>
+  <license>BSD-3-Clause</license>
+  <depend>rclrs</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>tf2_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>livox_ros_driver2</depend>
+  <export><build_type>ament_cargo</build_type></export>
+</package>

@@ -19,9 +19,22 @@ pub struct Frame {
     pub rays: Vec<Ray>,
 }
 
+/// Optional ownership window in world XY. The boundary belongs to the local map.
+#[derive(Clone, Copy, Debug)]
+pub struct MapPartition {
+    pub local_radius: f64,
+    pub global_max_age: f64,
+}
+impl MapPartition {
+    pub fn is_local(self, point: Point3, center: Point3) -> bool {
+        (point[0] - center[0]).hypot(point[1] - center[1]) <= self.local_radius
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Config {
     pub resolution: f64,
+    pub partition: Option<MapPartition>,
     pub half_extent: Point3,
     pub max_age: f64,
     pub max_range: f64,
@@ -34,7 +47,8 @@ pub struct Config {
     pub cpu_threads: usize,
     pub max_surface_voxels: usize,
     pub max_surface_samples_per_voxel: usize,
-    /// Optional ray evidence alongside producer-keyed geometry. Default off.
+    /// Ray evidence and active removal of geometry in freshly observed free
+    /// occupancy cells. Default off; existing hit-only consumers keep semantics.
     pub integrate_observation_rays: bool,
 }
 
@@ -42,6 +56,7 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             resolution: 0.1,
+            partition: None,
             half_extent: [15.0, 15.0, 5.0],
             max_age: 30.0,
             max_range: 30.0,
@@ -59,6 +74,14 @@ impl Default for Config {
 }
 
 impl Config {
+    pub(crate) fn age_at(&self, point: Point3, center: Point3) -> f64 {
+        self.partition
+            .filter(|p| !p.is_local(point, center))
+            .map_or(self.max_age, |p| p.global_max_age)
+    }
+    pub(crate) fn retention_age(&self) -> f64 {
+        self.partition.map_or(self.max_age, |p| p.global_max_age)
+    }
     pub(crate) fn validate(&self) -> Result<(), Error> {
         if [self.resolution, self.max_age, self.max_range]
             .into_iter()
@@ -75,6 +98,12 @@ impl Config {
                 self.max_surface_samples_per_voxel,
             ]
             .contains(&0)
+            || self.partition.is_some_and(|p| {
+                !p.local_radius.is_finite()
+                    || p.local_radius <= 0.
+                    || !p.global_max_age.is_finite()
+                    || p.global_max_age < self.max_age
+            })
             || self.cpu_threads > 64
             || self.input_capacity > 1024
         {
