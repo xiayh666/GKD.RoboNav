@@ -1,0 +1,13 @@
+{
+  "display_points": 680,
+  "raw_returns": 14785,
+  "old_points_near_farther_ray_2cm": 12,
+  "old_points_near_farther_ray_5cm": 23,
+  "clearing": {
+    "enabled": true,
+    "raw_rays": 5277,
+    "geometry_points": 1891,
+    "cleared_samples": 40,
+    "map_revision": 842
+  }
+}

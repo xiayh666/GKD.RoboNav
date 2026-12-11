@@ -1,0 +1,121 @@
+[
+  {
+    "wall_ns": 1796969667658352976,
+    "seq": 4030,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969667955280550,
+    "seq": 4032,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969668260565423,
+    "seq": 4034,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969668587464588,
+    "seq": 4037,
+    "state": "no_force",
+    "source": "none",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969668871237101,
+    "seq": 4039,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969669159629333,
+    "seq": 4041,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969669478564618,
+    "seq": 4043,
+    "state": "no_force",
+    "source": "none",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969669786403037,
+    "seq": 4046,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969670097768995,
+    "seq": 4048,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969670406385529,
+    "seq": 4051,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969670717626751,
+    "seq": 4053,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969671029190169,
+    "seq": 4056,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969671335031466,
+    "seq": 4058,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969671667077516,
+    "seq": 4061,
+    "state": "no_force",
+    "source": "none",
+    "reason": null
+  },
+  {
+    "wall_ns": 1796969671986325101,
+    "seq": 4063,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969672293897043,
+    "seq": 4066,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  },
+  {
+    "wall_ns": 1796969672607163109,
+    "seq": 4068,
+    "state": "initializing",
+    "source": "navigation",
+    "reason": "obstacle_overlaps_current_footprint"
+  }
+]

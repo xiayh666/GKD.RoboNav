@@ -1,0 +1,35 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests src/lib.rs (target/release/build/point-lio/7a7774e18129fd6c/out/point_lio-7a7774e18129fd6c)
+
+running 10 tests
+test filter::tests::plane_jacobian_matches_finite_difference ... ok
+test map::tests::initial_voxel_keeps_multiple_returns ... ok
+test map::tests::capacity_is_bounded ... ok
+test map::tests::eviction_tracks_last_write_not_first_insertion ... ok
+test map::tests::qr_plane_and_degenerate_neighbors ... ok
+test map::tests::insertion_grid_is_independent_of_index_grid ... ok
+test filter::tests::simultaneous_planes_match_analytic_posterior ... ok
+test filter::tests::covariance_stays_psd_and_fixed_extrinsics_stay_fixed ... ok
+test filter::tests::covariance_does_not_depend_on_lidar_time_subdivision ... ok
+test filter::tests::output_filter_matches_official_cpp_oracle ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fusion.rs (target/release/build/point-lio/d191dff296cef0a4/out/fusion-d191dff296cef0a4)
+
+running 13 tests
+test configuration_and_instance_isolation ... ok
+test imu_gap_is_rejected_without_consuming_data ... ok
+test bounded_imu_queue_supports_retry ... ok
+test initialization_checks_motion_and_handles_inverted_imu ... ok
+test saturation_axes_are_excluded ... ok
+test explicit_free_rays_do_not_become_lidar_hits ... ok
+test rejected_scans_are_transactional_and_retryable ... ok
+test sparse_startup_accumulates_before_map_matching ... ok
+test stationary_room_bootstraps_and_matches ... ok
+test extra_visibility_returns_preserve_localization_and_time ... ok
+test simultaneous_point_order_does_not_change_posterior ... ok
+test moving_room_tracks_per_point_motion_with_extrinsics ... ok
+test lidar_updates_reduce_inertial_drift ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

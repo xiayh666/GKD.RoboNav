@@ -1,0 +1,37 @@
+   Compiling arena-devices v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-devices)
+   Compiling arena-config v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-config)
+   Compiling arena-robot-runtime v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-robot-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.66s
+     Running unittests src/lib.rs (target/debug/build/arena-devices/b7febd238a16d4de/out/arena_devices-b7febd238a16d4de)
+
+running 3 tests
+test lidar::tests::scan_freshness_and_point_time ... ok
+test lidar::free_ray_tests::explicit_miss_requires_version_and_valid_endpoint ... ok
+test camera::tests::frame_scope_and_freshness ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/arena-robot-runtime/4ad3b413d6ba676b/out/arena_robot_runtime-4ad3b413d6ba676b)
+
+running 19 tests
+test can_feedback::tests::kernel_lease_uses_source_budget_and_is_shorter_than_sample_expiry ... ok
+test devices::tests::backpressure_preserves_partial_tail_before_next_frame ... ok
+test devices::tests::expired_partial_frame_fails_instead_of_renewing_old_input ... ok
+test devices::tests::busy_serial_writer_does_not_block_motor_feedback_thread ... ok
+test scheduling::tests::unrelated_peer_cannot_request_scheduling ... ok
+test devices::tests::unopened_pty_does_not_queue_stale_sensor_frames ... ok
+test scheduling::tests::auto_reports_failure_and_strict_mode_rejects_it ... ok
+test initial_pose::tests::validates_actual_initial_pose_without_polling_the_world ... ok
+test scheduling::tests::affinity_is_observed_and_cannot_expand_inherited_mask ... ok
+test visual_batches::tests::collision_shapes_are_never_batched ... ok
+test visual_batches::tests::perpendicular_faces_keep_separate_normals ... ok
+test devices::tests::stale_sample_warns_without_failing_link_or_blocking_program_enable ... ok
+test visual_batches::tests::unsupported_obj_is_not_rewritten ... ok
+test visual_batches::tests::preserves_geometry_and_source ... ok
+test sensors::tests::snapshots_reject_expired_and_foreign_frames ... ok
+test visual_batches::tests::preserves_material_part_parent_and_def_references ... ok
+test sensors::tests::lidar_rejects_stale_foreign_and_oversized_scans ... ok
+test sensors::tests::slow_reader_has_total_deadline ... ok
+test visual_batches::tests::infantry_batches_keep_physics_and_all_triangles ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.94s

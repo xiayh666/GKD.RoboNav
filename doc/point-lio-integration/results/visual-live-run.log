@@ -28,3 +28,10 @@
 [livox_ros_driver2_node-1] [INFO] [1794472385.377155082] [livox_lidar_publisher]: livox/imu publish use imu format
 [livox_ros_driver2_node-1] [INFO] [1794472385.378010742] [livox_lidar_publisher]: livox/lidar publish use livox custom format
 [INFO] [rviz2-3]: process has finished cleanly [pid 22869]
+[point_lio_node-2] [WARN] [1794473066.284165829] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473547.372593098] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473547.374605599] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473557.171390604] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473734.633733181] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473982.322229598] [point_lio]: Reset Point-LIO: IMU gap > 50ms
+[point_lio_node-2] [WARN] [1794473999.322916531] [point_lio]: Reset Point-LIO: IMU gap > 50ms

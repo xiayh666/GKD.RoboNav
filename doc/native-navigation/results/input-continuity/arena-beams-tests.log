@@ -1,0 +1,60 @@
+   Compiling arena-devices v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-devices)
+   Compiling arena-webots v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-webots)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.76s
+     Running unittests src/lib.rs (target/debug/build/arena-devices/b7febd238a16d4de/out/arena_devices-b7febd238a16d4de)
+
+running 3 tests
+test camera::tests::frame_scope_and_freshness ... ok
+test lidar::tests::scan_freshness_and_point_time ... ok
+test lidar::free_ray_tests::explicit_miss_requires_version_and_valid_endpoint ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/extensions.rs (target/debug/build/arena-devices/d7725a2aa45bcd8a/out/extensions-d7725a2aa45bcd8a)
+
+running 4 tests
+test add_an_external_protocol_without_modifying_the_registry_or_devices ... ok
+test new_velocity_packet_cannot_renew_expired_enable_without_a_poll ... ok
+test invalid_registration_does_not_replace_or_partially_publish_models ... ok
+test add_a_model_from_json_without_changing_devices_or_codecs ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/link.rs (target/debug/build/arena-devices/5ea6efce4d1750f7/out/link-5ea6efce4d1750f7)
+
+running 4 tests
+test remote_payload_is_validated_before_writing_serial ... ok
+test source_identity_and_source_time_survive_transport ... ok
+test malformed_or_oversized_sample_never_partially_succeeds ... ok
+test complete_multi_motor_and_imu_sample_is_one_datagram ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/protocols.rs (target/debug/build/arena-devices/3056f193df537d8f/out/protocols-3056f193df537d8f)
+
+running 9 tests
+test classic_can_roundtrip_and_reject_invalid_frames ... ok
+test imu_wire_format ... ok
+test m9025_protocol ... ok
+test stale_commands_and_samples_revoke_output ... ok
+test dji_command_feedback_and_transmission ... ok
+test j6006_enable_disable_and_nonfinite ... ok
+test sample_validation ... ok
+test invalid_mapping_and_conflicts ... ok
+test dji_encoder_stays_in_range_at_floating_point_wrap_boundary ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/arena-webots/a8068aa35af95ae5/out/arena_webots-a8068aa35af95ae5)
+
+running 2 tests
+test sdk::beam_tests::fixed_lidar_beam_directions_match_pixel_centres ... ok
+test cameras::tests::bgra_encoder_outputs_jpeg ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests arena_devices
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

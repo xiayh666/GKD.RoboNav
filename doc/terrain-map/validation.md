@@ -38,3 +38,15 @@ cargo run --release --locked -p terrain-map --example throughput --target-dir bu
 ## 尚未覆盖
 
 真实雷达输入；Point-LIO采样时刻射线原点接入；长期动态场景与峰值内存；地形/隧道检测精度；通行性及导航联调。人工强制禁行当前仅做点在轴对齐框内查询，尚无机器人外形膨胀。不要把当前体素占用查询直接当作通行判断。
+
+## T5 多层几何与车体碰撞
+
+最新用户决定：不做专用隧道分类，以普通墙体碰撞和相对地面净空阻止低通道通行。机器人参数显式配置。
+
+宿主及实际ros2容器：`cargo test --release --locked -p terrain-map -p map-updates` 均44项通过，其中17项为新增分析测试。覆盖多层地面/顶棚、坡度与台阶区分、允许台阶、粗糙度、低顶无需墙、墙列缺少地面、人工足迹禁行、退化、过期/Reset/丢序、配置/容量拒绝、串并行一致、Tokio FIFO以及真实证据时间保留。
+
+`cargo clippy --workspace --all-targets -- -D warnings`、`cargo fmt --all -- --check`通过；实际容器`colcon build --packages-select terrain_map`通过。`terrain_analysis`示例2m顶棚/2.3m机器人输出Blocked：LowClearance与BodyObstacle；缺自由证据仍保留UnobservedBodyVolume。
+
+原始结果见results/analysis/{host-tests,container-tests,colcon,clippy,example}.log。当前未接实际ROS地形输入，未做Nav2联调、动态清除/跟踪或实机地形准确率验收；没有恢复已停止的T4压力测试。动态环境扩展约束见dynamic-obstacles.md。
+
+收尾复核补充：顶棚恰好接触车体安全包络按碰撞处理；禁止地面容差覆盖整个车体高度；实际自由体积查询也计数限制，避免局部支撑高度变化使预算低估。两项新增行为回归通过；宿主及容器当前均44项通过。

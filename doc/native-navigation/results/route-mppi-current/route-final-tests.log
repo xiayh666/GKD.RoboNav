@@ -1,0 +1,47 @@
+.......................................................................EE........E.E......
+======================================================================
+ERROR: test_dispatch_collision_recheck_applies_only_to_mppi (test_route_sac.Tests.test_dispatch_collision_recheck_applies_only_to_mppi) (controller='sac')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/test_route_sac.py", line 310, in test_dispatch_collision_recheck_applies_only_to_mppi
+    dispatcher = RouteDispatch(path, controller=controller)
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/route_dispatch.py", line 19, in __init__
+    raise ValueError('reinforcement learning is disabled; use mppi')
+ValueError: reinforcement learning is disabled; use mppi
+
+======================================================================
+ERROR: test_dispatch_feedback_keeps_published_body_command_and_clears_on_cancel (test_route_sac.Tests.test_dispatch_feedback_keeps_published_body_command_and_clears_on_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/test_route_sac.py", line 237, in test_dispatch_feedback_keeps_published_body_command_and_clears_on_cancel
+    dispatcher = RouteDispatch(path, controller='sac')
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/route_dispatch.py", line 19, in __init__
+    raise ValueError('reinforcement learning is disabled; use mppi')
+ValueError: reinforcement learning is disabled; use mppi
+
+======================================================================
+ERROR: test_posttrained_model_idle_defaults_do_not_start_motion (test_route_sac.Tests.test_posttrained_model_idle_defaults_do_not_start_motion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/test_route_sac.py", line 135, in test_posttrained_model_idle_defaults_do_not_start_motion
+    dispatcher = RouteDispatch(Path(directory)/'missing-mission.json', controller='sac', model=model)
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/route_dispatch.py", line 19, in __init__
+    raise ValueError('reinforcement learning is disabled; use mppi')
+ValueError: reinforcement learning is disabled; use mppi
+
+======================================================================
+ERROR: test_real_worker_loads_frozen_policy (test_route_sac.Tests.test_real_worker_loads_frozen_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/xiayh/gkd/GKD.RoboNav/tools/test_route_sac.py", line 350, in test_real_worker_loads_frozen_policy
+    r = subprocess.run([sys.executable, str(Path(__file__).with_name('route_worker.py')), '--controller', 'sac'],
+                       input=json.dumps({'frame': f, 'mission': m})+'\n', text=True, capture_output=True, timeout=10, check=True)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/xiayh/gkd/GKD.RoboNav/tools/route_worker.py', '--controller', 'sac']' returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 90 tests in 3.021s
+
+FAILED (errors=4)

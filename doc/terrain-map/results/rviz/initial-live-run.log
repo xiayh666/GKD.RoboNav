@@ -1,0 +1,78 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-12-10-25-11-537267-ros2-jazzy-95540
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [livox_ros_driver2_node-1]: process started with pid [95570]
+[INFO] [point_lio_node-2]: process started with pid [95571]
+[INFO] [rviz2-3]: process started with pid [95572]
+[point_lio_node-2] [INFO] [1794479111.628760039] [point_lio]: Terrain RViz enabled: robot 0.60x0.60x1.00m, IMU 0.80m (EXAMPLE parameters; edit terrain_map.yaml)
+[livox_ros_driver2_node-1] [INFO] [1794479111.629301373] [livox_lidar_publisher]: Livox Ros Driver2 Version: 1.2.8
+[livox_ros_driver2_node-1] [INFO] [1794479111.629385919] [livox_lidar_publisher]: Data Source is raw lidar.
+[livox_ros_driver2_node-1] [INFO] [1794479111.629389851] [livox_lidar_publisher]: Config file : /workspace/GKD.RoboNav/install/gkd_nav_bringup/share/gkd_nav_bringup/config/MID360_config.json
+[livox_ros_driver2_node-1] LdsLidar *GetInstance
+[livox_ros_driver2_node-1] config lidar type: 8
+[livox_ros_driver2_node-1] successfully parse base config, counts: 1
+[livox_ros_driver2_node-1] [INFO] [1794479111.629821965] [livox_lidar_publisher]: Init lds lidar success!
+[point_lio_node-2] [INFO] [1794479111.632552955] [point_lio]: Rust Point-LIO ready; hold MID-360 stationary for IMU initialization; stride=2
+[rviz2-3] [INFO] [1794479112.677450412] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1794479112.677517836] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-3] [INFO] [1794479112.727862917] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1794479112.821799824] [rviz]: Subscribing to: /terrain_map/voxels
+[rviz2-3]
+[livox_ros_driver2_node-1] GetFreeIndex key:livox_lidar_51161280.
+[livox_ros_driver2_node-1] Init queue, real query size:16.
+[livox_ros_driver2_node-1] Lidar[0] storage queue size: 10
+[livox_ros_driver2_node-1] set pcl data type, handle: 51161280, data type: 1
+[livox_ros_driver2_node-1] set scan pattern, handle: 51161280, scan pattern: 0
+[livox_ros_driver2_node-1] begin to change work mode to 'Normal', handle: 51161280
+[livox_ros_driver2_node-1] successfully set data type, handle: 51161280, set_bit: 2
+[livox_ros_driver2_node-1] successfully set pattern mode, handle: 51161280, set_bit: 0
+[livox_ros_driver2_node-1] successfully set lidar attitude, ip: 192.168.12.3
+[livox_ros_driver2_node-1] successfully change work mode, handle: 51161280
+[livox_ros_driver2_node-1] successfully enable Livox Lidar imu, ip: 192.168.12.3
+[livox_ros_driver2_node-1] [INFO] [1794479114.629995074] [livox_lidar_publisher]: livox/imu publish use imu format
+[livox_ros_driver2_node-1] [INFO] [1794479114.630667404] [livox_lidar_publisher]: livox/lidar publish use livox custom format
+[rviz2-3] [WARN] [1794479479.248657998] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 1.698901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.348596370] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 1.798901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.451016254] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 1.898901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.548891282] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 1.998901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.649020439] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.098901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.748991458] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.198901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.849277689] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.298901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479479.949769536] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.398901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.051158425] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.498901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.150065950] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.598901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.248706654] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.698901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.351169105] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.798901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.455832914] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.898901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.551124418] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 2.998901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.648681501] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.098901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.750490192] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.198901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.851105035] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.298901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479480.951730278] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.398901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479481.051051647] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.498901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479481.148909151] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.598901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479481.253573486] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.698901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479481.348744907] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.798901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained
+[rviz2-3] [WARN] [1794479481.451361112] []: TF_OLD_DATA ignoring data from the past for frame test_imu at time 3.898901 according to authority Authority undetectable
+[rviz2-3] Possible reasons are listed at http://wiki.ros.org/tf/Errors%20explained

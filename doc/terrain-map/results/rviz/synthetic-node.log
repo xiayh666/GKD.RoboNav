@@ -1,0 +1,4 @@
+[INFO] [1795953787.415880681] [point_lio]: Terrain RViz enabled: robot 0.40x0.40x2.50m, IMU 1.46m (EXAMPLE parameters; edit terrain_map.yaml)
+[INFO] [1795953787.417816768] [point_lio]: Rust Point-LIO ready; hold MID-360 stationary for IMU initialization; stride=2
+[WARN] [1795953791.577622334] [point_lio]: Reset Point-LIO: IMU clock rollback
+[ros2run]: Interrupt

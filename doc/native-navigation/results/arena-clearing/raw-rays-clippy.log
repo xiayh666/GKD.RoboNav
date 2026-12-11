@@ -1,0 +1,10 @@
+    Checking itoa v1.0.19
+    Checking memchr v2.8.3
+    Checking observation-filter v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/observation_filter)
+    Checking serde_core v1.0.229
+    Checking zmij v1.0.23
+    Checking terrain-map v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/terrain_map)
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking robonav v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/robonav)
+    Finished `release` profile [optimized] target(s) in 1.56s

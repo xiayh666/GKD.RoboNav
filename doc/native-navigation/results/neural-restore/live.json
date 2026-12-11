@@ -1,0 +1,17 @@
+{
+  "state": "tracking",
+  "sequence": 297,
+  "denoise": "ready",
+  "model": "e2eed92b265a75baa76896aedbec0e9567c40c078bcfc06c7b666e0f78838660",
+  "raw_hit_cells": 826,
+  "kept_hit_cells": 826,
+  "removed_cells": 0,
+  "control_link": {
+    "state": "online",
+    "transport": "roboctrl_navigation_udp",
+    "reason": null,
+    "command_enabled": false,
+    "control_source": "none",
+    "robot_state": "no_force"
+  }
+}

@@ -1,0 +1,13 @@
+   Compiling arena-runtime v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.58s
+     Running unittests src/lib.rs (target/debug/build/arena-runtime/364d87cfa199fe28/out/arena_runtime-364d87cfa199fe28)
+
+running 6 tests
+test route_mission::tests::corridor_toggle_tunes_existing_mission ... ok
+test route_mission::tests::tuning_rejects_route_changes_and_cancelled_missions ... ok
+test route_mission::tests::tuning_keeps_mission_identity_and_rejects_stale_versions ... ok
+test route_mission::tests::validates_route_and_footprint_contract ... ok
+test route_mission::tests::validates_sampling_and_cost_parameters ... ok
+test route_mission::tests::corridor_toggle_defaults_on_and_round_trips_off ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s

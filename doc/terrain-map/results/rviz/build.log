@@ -1,0 +1,28 @@
+Starting >>> livox_ros_driver2
+Starting >>> point_lio
+Starting >>> terrain_map
+--- stderr: point_lio
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+    Finished `release` profile [optimized] target(s) in 0.12s
+---
+Finished <<< point_lio [0.32s]
+--- stderr: terrain_map
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.12s
+---
+Finished <<< terrain_map [0.32s]
+Finished <<< livox_ros_driver2 [0.55s]
+Starting >>> point_lio_bridge
+--- stderr: point_lio_bridge
+    Finished `release` profile [optimized] target(s) in 0.02s
+---
+Finished <<< point_lio_bridge [0.18s]
+Starting >>> gkd_nav_bringup
+Finished <<< gkd_nav_bringup [0.06s]
+
+Summary: 5 packages finished [1.10s]
+  3 packages had stderr output: point_lio point_lio_bridge terrain_map

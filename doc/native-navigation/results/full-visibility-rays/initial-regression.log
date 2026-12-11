@@ -1,0 +1,86 @@
+   Compiling point-lio v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/point_lio)
+   Compiling robonav v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/robonav)
+   Compiling terrain-map v0.1.0 (/home/xiayh/gkd/GKD.RoboNav/src/terrain_map)
+    Finished `release` profile [optimized] target(s) in 4.18s
+     Running unittests src/lib.rs (target/release/build/observation-filter/4a9728c2257f7bc2/out/observation_filter-4a9728c2257f7bc2)
+
+running 15 tests
+test tests::explicit_reset_clears_history ... ok
+test tests::expired_entries_free_capacity ... ok
+test tests::ignoring_the_mount_would_give_other_heights ... ok
+test tests::ground_and_ceiling_are_cut ... ok
+test tests::invalid_config_is_rejected ... ok
+test tests::invalid_height_config_is_rejected ... ok
+test tests::metadata_is_passed_through ... ok
+test tests::new_session_clears_history ... ok
+test tests::persistent_voxel_passes_after_min_frames ... ok
+test tests::single_return_is_dropped_by_density ... ok
+test tests::thresholds_off_by_default ... ok
+test tests::tilted_lidar_mount_is_compensated ... ok
+test tests::tracked_voxels_are_bounded ... ok
+test tests::transient_voxel_never_passes ... ok
+test tests::window_forgets_old_sightings ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/point-lio/7a7774e18129fd6c/out/point_lio-7a7774e18129fd6c)
+
+running 10 tests
+test filter::tests::plane_jacobian_matches_finite_difference ... ok
+test map::tests::eviction_tracks_last_write_not_first_insertion ... ok
+test map::tests::capacity_is_bounded ... ok
+test map::tests::initial_voxel_keeps_multiple_returns ... ok
+test map::tests::qr_plane_and_degenerate_neighbors ... ok
+test map::tests::insertion_grid_is_independent_of_index_grid ... ok
+test filter::tests::simultaneous_planes_match_analytic_posterior ... ok
+test filter::tests::covariance_does_not_depend_on_lidar_time_subdivision ... ok
+test filter::tests::covariance_stays_psd_and_fixed_extrinsics_stay_fixed ... ok
+test filter::tests::output_filter_matches_official_cpp_oracle ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fusion.rs (target/release/build/point-lio/d191dff296cef0a4/out/fusion-d191dff296cef0a4)
+
+running 13 tests
+test configuration_and_instance_isolation ... ok
+test bounded_imu_queue_supports_retry ... ok
+test imu_gap_is_rejected_without_consuming_data ... ok
+test initialization_checks_motion_and_handles_inverted_imu ... ok
+test saturation_axes_are_excluded ... ok
+test explicit_free_rays_do_not_become_lidar_hits ... ok
+test rejected_scans_are_transactional_and_retryable ... ok
+test sparse_startup_accumulates_before_map_matching ... ok
+test stationary_room_bootstraps_and_matches ... ok
+test simultaneous_point_order_does_not_change_posterior ... ok
+test extra_visibility_returns_preserve_localization_and_time ... ok
+test moving_room_tracks_per_point_motion_with_extrinsics ... ok
+test lidar_updates_reduce_inertial_drift ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/usability.rs (target/release/build/point-lio/d0622a85271f6346/out/usability-d0622a85271f6346)
+
+running 6 tests
+test processing_time_by_scan_size ... ignored, manual release-mode timing measurement
+test floor_only_does_not_observe_tangential_drift ... ok
+test lidar_returns_after_half_second_without_points ... ok
+test rotating_with_clipped_gyro_and_lidar ... ok
+test sixty_seconds_stationary_with_sensor_noise ... FAILED
+test sixty_seconds_stationary_default_map_with_sensor_noise ... ok
+
+failures:
+
+---- sixty_seconds_stationary_with_sensor_noise stdout ----
+stationary_60s: capacity=300, max_position_m=1.642475, max_angle_rad=0.305982, min_matches=845, map=907
+
+thread 'sixty_seconds_stationary_with_sensor_noise' (251776) panicked at src/point_lio/tests/usability.rs:120:5:
+stationary drift 1.642474849580125 m
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sixty_seconds_stationary_with_sensor_noise
+
+test result: FAILED. 4 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.38s
+
+error: test failed, to rerun pass `-p point-lio --test usability`

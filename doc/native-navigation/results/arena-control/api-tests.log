@@ -1,0 +1,14 @@
+   Compiling arena-runtime v0.1.0 (/home/xiayh/gkd/gkd_arena/.worktrees/main/crates/arena-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.83s
+     Running unittests src/lib.rs (target/debug/build/arena-runtime/364d87cfa199fe28/out/arena_runtime-364d87cfa199fe28)
+
+running 7 tests
+test navigation::tests::rejects_symlink_stale_and_clears_nontracking ... ok
+test navigation::tests::validates_and_projects_public_result ... ok
+test navigation::tests::ignores_withdrawn_planner_fields ... ok
+test navigation::tests::projects_window_layers_and_withdraws_invalid_or_untracked_layers ... ok
+test navigation::tests::validates_local_plan_identity_and_rejects_stale_commands ... ok
+test navigation::tests::validates_denoise_identity_geometry_and_subset ... ok
+test navigation::tests::separates_waiting_recovery_and_bounds_sampling_diagnostics ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s

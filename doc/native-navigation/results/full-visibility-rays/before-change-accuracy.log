@@ -1,0 +1,44 @@
+    Updating crates.io index
+     Locking 21 packages to highest compatible versions
+      Adding nalgebra v0.33.3 (available: v0.35.0)
+   Compiling autocfg v1.5.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling paste v1.0.15
+   Compiling bytemuck v1.25.2
+   Compiling rawpointer v0.2.1
+   Compiling typenum v1.20.1
+   Compiling map-updates v0.1.0 (/tmp/robonav-before-full-rays/src/map_updates)
+   Compiling safe_arch v0.7.4
+   Compiling num-traits v0.2.19
+   Compiling matrixmultiply v0.3.11
+   Compiling wide v0.7.33
+   Compiling syn v2.0.119
+   Compiling num-complex v0.4.6
+   Compiling num-integer v0.1.47
+   Compiling approx v0.5.1
+   Compiling num-rational v0.4.2
+   Compiling simba v0.9.1
+   Compiling nalgebra-macros v0.2.2
+   Compiling nalgebra v0.33.3
+   Compiling point-lio v0.1.0 (/tmp/robonav-before-full-rays/src/point_lio)
+    Finished `release` profile [optimized] target(s) in 13.97s
+     Running tests/usability.rs (/tmp/robonav-before-full-rays/target/release/build/point-lio/d0622a85271f6346/out/usability-d0622a85271f6346)
+
+running 1 test
+stationary_60s: capacity=300, max_position_m=1.642475, max_angle_rad=0.305982, min_matches=845, map=907
+
+thread 'sixty_seconds_stationary_with_sensor_noise' (254583) panicked at src/point_lio/tests/usability.rs:120:5:
+stationary drift 1.642474849580125 m
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test sixty_seconds_stationary_with_sensor_noise ... FAILED
+
+failures:
+
+failures:
+    sixty_seconds_stationary_with_sensor_noise
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2.72s
+
+error: test failed, to rerun pass `-p point-lio --test usability`

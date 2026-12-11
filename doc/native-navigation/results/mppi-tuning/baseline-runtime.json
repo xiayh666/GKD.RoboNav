@@ -1,0 +1,65 @@
+{
+  "saved_at": "2026-12-11T08:01:33.464728+00:00",
+  "runtime_generation": "102278-1796969132067267166-1",
+  "mission_id": "route-24276137675892",
+  "config_revision": 0,
+  "config": {
+    "samples": 512,
+    "steps": 28,
+    "dt": 0.1,
+    "temperature": 0.3,
+    "noise": 0.6,
+    "noise_correlation_s": 0.7,
+    "noise_forward_scale": 0.35,
+    "noise_lateral_scale": 0.25,
+    "blocked_confirmation_s": 1.5,
+    "max_speed": 2.0,
+    "acceleration": 3.0,
+    "pointcloud_ignore_radius": 0.0,
+    "pointcloud_density_radius": 0.15,
+    "pointcloud_min_neighbors": 5,
+    "radius": 0.27,
+    "margin": 0.08,
+    "tolerance": 0.5,
+    "lookahead": 1.5,
+    "corridor": 2.0,
+    "corridor_enabled": false,
+    "goal_weight": 12.0,
+    "running_goal_weight": 2.0,
+    "path_weight": 3.0,
+    "terminal_velocity_weight": 2.0,
+    "smoothness_weight": 0.08,
+    "effort_weight": 0.05,
+    "obstacle_weight": 0.08
+  },
+  "route": [
+    [
+      -3.2304497997810637,
+      4.988080941318183
+    ],
+    [
+      -5.906300174443253,
+      0.3942805047671911
+    ],
+    [
+      -2.070400837375266,
+      -2.0959614694791444
+    ],
+    [
+      0.6518520307456956,
+      3.4877486003006215
+    ],
+    [
+      -2.054932552846055,
+      -2.1732981718674793
+    ],
+    [
+      -5.937235956792053,
+      0.4252147136967537
+    ],
+    [
+      -3.2304513732003013,
+      4.756070047443557
+    ]
+  ]
+}

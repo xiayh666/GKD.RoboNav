@@ -1,0 +1,9 @@
+Starting >>> terrain_map
+--- stderr: terrain_map
+   Compiling terrain-map v0.1.0 (/workspace/GKD.RoboNav/src/terrain_map)
+    Finished `release` profile [optimized] target(s) in 0.99s
+---
+Finished <<< terrain_map [1.32s]
+
+Summary: 1 package finished [1.81s]
+  1 package had stderr output: terrain_map

@@ -1,0 +1,23 @@
+npm notice run gkd-arena-web@0.1.0 npx
+npm notice run 'vitest' run src/NavigationView.test.tsx src/NavigationRouteControls.test.tsx
+
+ RUN  v3.2.7 /home/xiayh/gkd/gkd_arena/.worktrees/main/frontend
+
+(node:311261) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/NavigationView.test.tsx (5 tests) 3620ms
+   ✓ withdraws the current map when the source becomes stale  559ms
+   ✓ withdraws output when the next HTTP request hangs  2077ms
+   ✓ shows live denoise frame metadata and withdraws it when the source is stale  620ms
+ ✓ src/NavigationRouteControls.test.tsx (15 tests) 3913ms
+   ✓ auto applies corridor toggle to the same running SAC mission  591ms
+   ✓ keeps idle tuning local and validates before starting  383ms
+   ✓ auto applies tuning within the existing mission and waits for planner echo  312ms
+   ✓ conflicting edits retain the draft and can read running configuration  875ms
+   ✓ debounces tuning without waiting for input blur  801ms
+   ✓ does not duplicate an accepted tuning update before its echo  302ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  15:17:09
+   Duration  5.24s (transform 135ms, setup 109ms, collect 1.59s, tests 7.53s, environment 435ms, prepare 124ms)

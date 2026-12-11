@@ -1,0 +1,45 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'start_driver':
+        no description given
+        (default: 'true')
+
+    'rviz':
+        no description given
+        (default: 'true')
+
+    'lidar_topic':
+        no description given
+        (default: '/livox/lidar')
+
+    'imu_topic':
+        no description given
+        (default: '/livox/imu')
+
+    'config':
+        no description given
+        (default: PathJoinSubstitution(''/workspace/GKD.RoboNav/install/gkd_nav_bringup/share/gkd_nav_bringup', 'config', 'MID360_config.json''))
+
+    'params':
+        no description given
+        (default: PathJoinSubstitution(''/workspace/GKD.RoboNav/install/gkd_nav_bringup/share/gkd_nav_bringup', 'config', 'point_lio.yaml''))
+
+    'terrain_params':
+        no description given
+        (default: PathJoinSubstitution(''/workspace/GKD.RoboNav/install/gkd_nav_bringup/share/gkd_nav_bringup', 'config', 'terrain_map.yaml''))
+
+    'terrain':
+        no description given
+        (default: 'false')
+
+    'rviz_config':
+        no description given
+        (default: PathJoinSubstitution(''/workspace/GKD.RoboNav/install/gkd_nav_bringup/share/gkd_nav_bringup', 'config', 'point_lio.rviz''))
+
+    'xfer_format':
+        0: PointCloud2; 1: Livox CustomMsg. Valid choices are: ['0', '1']
+        (default: '1')
+
+    'publish_freq':
+        no description given
+        (default: '10.0')

@@ -1,0 +1,1543 @@
+{
+  "summary": {
+    "samples": 89,
+    "states": {
+      "tracking": 89
+    },
+    "min_resets": 0,
+    "max_resets": 0,
+    "min_tracking_matches": 5697,
+    "last": {
+      "sequence": 4989,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1615,
+        "geometry_points": 1372,
+        "cleared_samples": 48,
+        "map_revision": 284
+      }
+    }
+  },
+  "samples": [
+    {
+      "sequence": 4896,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1614,
+        "geometry_points": 1370,
+        "cleared_samples": 16,
+        "map_revision": 196
+      }
+    },
+    {
+      "sequence": 4897,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1619,
+        "geometry_points": 1371,
+        "cleared_samples": 9,
+        "map_revision": 197
+      }
+    },
+    {
+      "sequence": 4898,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1621,
+        "geometry_points": 1370,
+        "cleared_samples": 23,
+        "map_revision": 198
+      }
+    },
+    {
+      "sequence": 4899,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1618,
+        "geometry_points": 1365,
+        "cleared_samples": 20,
+        "map_revision": 199
+      }
+    },
+    {
+      "sequence": 4900,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5720,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5736,
+        "free_rays": 1619,
+        "geometry_points": 1370,
+        "cleared_samples": 10,
+        "map_revision": 200
+      }
+    },
+    {
+      "sequence": 4901,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5706,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5720,
+        "free_rays": 1615,
+        "geometry_points": 1363,
+        "cleared_samples": 26,
+        "map_revision": 201
+      }
+    },
+    {
+      "sequence": 4902,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1620,
+        "geometry_points": 1372,
+        "cleared_samples": 8,
+        "map_revision": 202
+      }
+    },
+    {
+      "sequence": 4903,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1621,
+        "geometry_points": 1371,
+        "cleared_samples": 26,
+        "map_revision": 203
+      }
+    },
+    {
+      "sequence": 4904,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5698,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5712,
+        "free_rays": 1616,
+        "geometry_points": 1370,
+        "cleared_samples": 20,
+        "map_revision": 204
+      }
+    },
+    {
+      "sequence": 4905,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1619,
+        "geometry_points": 1366,
+        "cleared_samples": 20,
+        "map_revision": 205
+      }
+    },
+    {
+      "sequence": 4906,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5729,
+        "free_rays": 1617,
+        "geometry_points": 1372,
+        "cleared_samples": 17,
+        "map_revision": 206
+      }
+    },
+    {
+      "sequence": 4907,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5707,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5716,
+        "free_rays": 1621,
+        "geometry_points": 1370,
+        "cleared_samples": 37,
+        "map_revision": 207
+      }
+    },
+    {
+      "sequence": 4908,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5700,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5713,
+        "free_rays": 1620,
+        "geometry_points": 1361,
+        "cleared_samples": 11,
+        "map_revision": 208
+      }
+    },
+    {
+      "sequence": 4909,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5714,
+      "input_skipped_scans": 0,
+      "imu_bridged_gaps": 0,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1614,
+        "geometry_points": 1369,
+        "cleared_samples": 23,
+        "map_revision": 209
+      }
+    },
+    {
+      "sequence": 4911,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 1,
+      "imu_bridged_gaps": 1,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5720,
+        "free_rays": 1620,
+        "geometry_points": 1369,
+        "cleared_samples": 11,
+        "map_revision": 210
+      }
+    },
+    {
+      "sequence": 4912,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 1,
+      "imu_bridged_gaps": 1,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5721,
+        "free_rays": 1619,
+        "geometry_points": 1378,
+        "cleared_samples": 6,
+        "map_revision": 211
+      }
+    },
+    {
+      "sequence": 4914,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 2,
+      "imu_bridged_gaps": 2,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5733,
+        "free_rays": 1615,
+        "geometry_points": 1372,
+        "cleared_samples": 25,
+        "map_revision": 212
+      }
+    },
+    {
+      "sequence": 4916,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5707,
+      "input_skipped_scans": 3,
+      "imu_bridged_gaps": 3,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5717,
+        "free_rays": 1621,
+        "geometry_points": 1367,
+        "cleared_samples": 15,
+        "map_revision": 213
+      }
+    },
+    {
+      "sequence": 4918,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5719,
+      "input_skipped_scans": 4,
+      "imu_bridged_gaps": 4,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5734,
+        "free_rays": 1620,
+        "geometry_points": 1364,
+        "cleared_samples": 10,
+        "map_revision": 214
+      }
+    },
+    {
+      "sequence": 4919,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 4,
+      "imu_bridged_gaps": 4,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5728,
+        "free_rays": 1617,
+        "geometry_points": 1372,
+        "cleared_samples": 16,
+        "map_revision": 215
+      }
+    },
+    {
+      "sequence": 4920,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5714,
+      "input_skipped_scans": 4,
+      "imu_bridged_gaps": 4,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1620,
+        "geometry_points": 1372,
+        "cleared_samples": 37,
+        "map_revision": 216
+      }
+    },
+    {
+      "sequence": 4921,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5709,
+      "input_skipped_scans": 4,
+      "imu_bridged_gaps": 4,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1622,
+        "geometry_points": 1369,
+        "cleared_samples": 15,
+        "map_revision": 217
+      }
+    },
+    {
+      "sequence": 4923,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1619,
+        "geometry_points": 1368,
+        "cleared_samples": 12,
+        "map_revision": 218
+      }
+    },
+    {
+      "sequence": 4924,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1618,
+        "geometry_points": 1371,
+        "cleared_samples": 16,
+        "map_revision": 219
+      }
+    },
+    {
+      "sequence": 4925,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5714,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1621,
+        "geometry_points": 1375,
+        "cleared_samples": 25,
+        "map_revision": 220
+      }
+    },
+    {
+      "sequence": 4926,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5728,
+        "free_rays": 1618,
+        "geometry_points": 1366,
+        "cleared_samples": 42,
+        "map_revision": 221
+      }
+    },
+    {
+      "sequence": 4927,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5736,
+        "free_rays": 1616,
+        "geometry_points": 1374,
+        "cleared_samples": 16,
+        "map_revision": 222
+      }
+    },
+    {
+      "sequence": 4928,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1619,
+        "geometry_points": 1365,
+        "cleared_samples": 33,
+        "map_revision": 223
+      }
+    },
+    {
+      "sequence": 4929,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1621,
+        "geometry_points": 1371,
+        "cleared_samples": 31,
+        "map_revision": 224
+      }
+    },
+    {
+      "sequence": 4930,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5705,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5720,
+        "free_rays": 1617,
+        "geometry_points": 1371,
+        "cleared_samples": 35,
+        "map_revision": 225
+      }
+    },
+    {
+      "sequence": 4931,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5707,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5721,
+        "free_rays": 1619,
+        "geometry_points": 1366,
+        "cleared_samples": 16,
+        "map_revision": 226
+      }
+    },
+    {
+      "sequence": 4932,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5729,
+        "free_rays": 1615,
+        "geometry_points": 1365,
+        "cleared_samples": 13,
+        "map_revision": 227
+      }
+    },
+    {
+      "sequence": 4933,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5709,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5719,
+        "free_rays": 1621,
+        "geometry_points": 1368,
+        "cleared_samples": 27,
+        "map_revision": 228
+      }
+    },
+    {
+      "sequence": 4934,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5708,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5717,
+        "free_rays": 1621,
+        "geometry_points": 1372,
+        "cleared_samples": 40,
+        "map_revision": 229
+      }
+    },
+    {
+      "sequence": 4935,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5727,
+        "free_rays": 1614,
+        "geometry_points": 1366,
+        "cleared_samples": 47,
+        "map_revision": 230
+      }
+    },
+    {
+      "sequence": 4936,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5734,
+        "free_rays": 1620,
+        "geometry_points": 1374,
+        "cleared_samples": 7,
+        "map_revision": 231
+      }
+    },
+    {
+      "sequence": 4937,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5714,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5727,
+        "free_rays": 1616,
+        "geometry_points": 1372,
+        "cleared_samples": 27,
+        "map_revision": 232
+      }
+    },
+    {
+      "sequence": 4938,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5708,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5719,
+        "free_rays": 1622,
+        "geometry_points": 1374,
+        "cleared_samples": 20,
+        "map_revision": 233
+      }
+    },
+    {
+      "sequence": 4939,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5734,
+        "free_rays": 1619,
+        "geometry_points": 1375,
+        "cleared_samples": 20,
+        "map_revision": 234
+      }
+    },
+    {
+      "sequence": 4940,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5717,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5734,
+        "free_rays": 1615,
+        "geometry_points": 1372,
+        "cleared_samples": 29,
+        "map_revision": 235
+      }
+    },
+    {
+      "sequence": 4941,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1618,
+        "geometry_points": 1369,
+        "cleared_samples": 17,
+        "map_revision": 236
+      }
+    },
+    {
+      "sequence": 4942,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5721,
+        "free_rays": 1621,
+        "geometry_points": 1375,
+        "cleared_samples": 22,
+        "map_revision": 237
+      }
+    },
+    {
+      "sequence": 4943,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1619,
+        "geometry_points": 1365,
+        "cleared_samples": 19,
+        "map_revision": 238
+      }
+    },
+    {
+      "sequence": 4944,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5720,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5735,
+        "free_rays": 1617,
+        "geometry_points": 1374,
+        "cleared_samples": 21,
+        "map_revision": 239
+      }
+    },
+    {
+      "sequence": 4945,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5717,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5729,
+        "free_rays": 1616,
+        "geometry_points": 1370,
+        "cleared_samples": 10,
+        "map_revision": 240
+      }
+    },
+    {
+      "sequence": 4946,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5722,
+        "free_rays": 1620,
+        "geometry_points": 1370,
+        "cleared_samples": 16,
+        "map_revision": 241
+      }
+    },
+    {
+      "sequence": 4947,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5706,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5719,
+        "free_rays": 1621,
+        "geometry_points": 1372,
+        "cleared_samples": 24,
+        "map_revision": 242
+      }
+    },
+    {
+      "sequence": 4948,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1614,
+        "geometry_points": 1367,
+        "cleared_samples": 12,
+        "map_revision": 243
+      }
+    },
+    {
+      "sequence": 4949,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5706,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1622,
+        "geometry_points": 1367,
+        "cleared_samples": 15,
+        "map_revision": 244
+      }
+    },
+    {
+      "sequence": 4950,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1616,
+        "geometry_points": 1372,
+        "cleared_samples": 27,
+        "map_revision": 245
+      }
+    },
+    {
+      "sequence": 4951,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5712,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5722,
+        "free_rays": 1621,
+        "geometry_points": 1373,
+        "cleared_samples": 13,
+        "map_revision": 246
+      }
+    },
+    {
+      "sequence": 4952,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1620,
+        "geometry_points": 1366,
+        "cleared_samples": 45,
+        "map_revision": 247
+      }
+    },
+    {
+      "sequence": 4953,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5722,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5739,
+        "free_rays": 1614,
+        "geometry_points": 1371,
+        "cleared_samples": 25,
+        "map_revision": 248
+      }
+    },
+    {
+      "sequence": 4954,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5709,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5721,
+        "free_rays": 1619,
+        "geometry_points": 1365,
+        "cleared_samples": 14,
+        "map_revision": 249
+      }
+    },
+    {
+      "sequence": 4955,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1621,
+        "geometry_points": 1373,
+        "cleared_samples": 23,
+        "map_revision": 250
+      }
+    },
+    {
+      "sequence": 4956,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5707,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5720,
+        "free_rays": 1618,
+        "geometry_points": 1371,
+        "cleared_samples": 24,
+        "map_revision": 251
+      }
+    },
+    {
+      "sequence": 4957,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5717,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5735,
+        "free_rays": 1619,
+        "geometry_points": 1372,
+        "cleared_samples": 18,
+        "map_revision": 252
+      }
+    },
+    {
+      "sequence": 4958,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5728,
+        "free_rays": 1616,
+        "geometry_points": 1372,
+        "cleared_samples": 8,
+        "map_revision": 253
+      }
+    },
+    {
+      "sequence": 4959,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1620,
+        "geometry_points": 1375,
+        "cleared_samples": 40,
+        "map_revision": 254
+      }
+    },
+    {
+      "sequence": 4960,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1621,
+        "geometry_points": 1367,
+        "cleared_samples": 14,
+        "map_revision": 255
+      }
+    },
+    {
+      "sequence": 4961,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5697,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5711,
+        "free_rays": 1616,
+        "geometry_points": 1364,
+        "cleared_samples": 33,
+        "map_revision": 256
+      }
+    },
+    {
+      "sequence": 4962,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1619,
+        "geometry_points": 1368,
+        "cleared_samples": 21,
+        "map_revision": 257
+      }
+    },
+    {
+      "sequence": 4963,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1617,
+        "geometry_points": 1374,
+        "cleared_samples": 12,
+        "map_revision": 258
+      }
+    },
+    {
+      "sequence": 4964,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5709,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5719,
+        "free_rays": 1622,
+        "geometry_points": 1367,
+        "cleared_samples": 14,
+        "map_revision": 259
+      }
+    },
+    {
+      "sequence": 4965,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1620,
+        "geometry_points": 1370,
+        "cleared_samples": 18,
+        "map_revision": 260
+      }
+    },
+    {
+      "sequence": 4966,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5731,
+        "free_rays": 1614,
+        "geometry_points": 1376,
+        "cleared_samples": 14,
+        "map_revision": 261
+      }
+    },
+    {
+      "sequence": 4967,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1620,
+        "geometry_points": 1360,
+        "cleared_samples": 21,
+        "map_revision": 262
+      }
+    },
+    {
+      "sequence": 4968,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1619,
+        "geometry_points": 1370,
+        "cleared_samples": 29,
+        "map_revision": 263
+      }
+    },
+    {
+      "sequence": 4969,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5702,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5714,
+        "free_rays": 1618,
+        "geometry_points": 1370,
+        "cleared_samples": 26,
+        "map_revision": 264
+      }
+    },
+    {
+      "sequence": 4970,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5719,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5732,
+        "free_rays": 1619,
+        "geometry_points": 1368,
+        "cleared_samples": 58,
+        "map_revision": 265
+      }
+    },
+    {
+      "sequence": 4971,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1615,
+        "geometry_points": 1371,
+        "cleared_samples": 31,
+        "map_revision": 266
+      }
+    },
+    {
+      "sequence": 4972,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1620,
+        "geometry_points": 1370,
+        "cleared_samples": 25,
+        "map_revision": 267
+      }
+    },
+    {
+      "sequence": 4973,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5711,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5722,
+        "free_rays": 1621,
+        "geometry_points": 1367,
+        "cleared_samples": 23,
+        "map_revision": 268
+      }
+    },
+    {
+      "sequence": 4974,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1616,
+        "geometry_points": 1371,
+        "cleared_samples": 46,
+        "map_revision": 269
+      }
+    },
+    {
+      "sequence": 4975,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5717,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5732,
+        "free_rays": 1619,
+        "geometry_points": 1369,
+        "cleared_samples": 34,
+        "map_revision": 270
+      }
+    },
+    {
+      "sequence": 4976,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1617,
+        "geometry_points": 1375,
+        "cleared_samples": 7,
+        "map_revision": 271
+      }
+    },
+    {
+      "sequence": 4977,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5724,
+        "free_rays": 1620,
+        "geometry_points": 1370,
+        "cleared_samples": 22,
+        "map_revision": 272
+      }
+    },
+    {
+      "sequence": 4978,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5713,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1622,
+        "geometry_points": 1374,
+        "cleared_samples": 15,
+        "map_revision": 273
+      }
+    },
+    {
+      "sequence": 4979,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1613,
+        "geometry_points": 1373,
+        "cleared_samples": 26,
+        "map_revision": 274
+      }
+    },
+    {
+      "sequence": 4980,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5718,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5735,
+        "free_rays": 1620,
+        "geometry_points": 1369,
+        "cleared_samples": 18,
+        "map_revision": 275
+      }
+    },
+    {
+      "sequence": 4981,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5726,
+        "free_rays": 1618,
+        "geometry_points": 1372,
+        "cleared_samples": 30,
+        "map_revision": 276
+      }
+    },
+    {
+      "sequence": 4982,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5721,
+        "free_rays": 1621,
+        "geometry_points": 1366,
+        "cleared_samples": 29,
+        "map_revision": 277
+      }
+    },
+    {
+      "sequence": 4983,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5709,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5722,
+        "free_rays": 1618,
+        "geometry_points": 1367,
+        "cleared_samples": 19,
+        "map_revision": 278
+      }
+    },
+    {
+      "sequence": 4984,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5720,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5732,
+        "free_rays": 1616,
+        "geometry_points": 1369,
+        "cleared_samples": 23,
+        "map_revision": 279
+      }
+    },
+    {
+      "sequence": 4985,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5710,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5723,
+        "free_rays": 1620,
+        "geometry_points": 1367,
+        "cleared_samples": 11,
+        "map_revision": 280
+      }
+    },
+    {
+      "sequence": 4986,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5715,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5725,
+        "free_rays": 1622,
+        "geometry_points": 1371,
+        "cleared_samples": 25,
+        "map_revision": 281
+      }
+    },
+    {
+      "sequence": 4987,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5717,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5734,
+        "free_rays": 1617,
+        "geometry_points": 1375,
+        "cleared_samples": 16,
+        "map_revision": 282
+      }
+    },
+    {
+      "sequence": 4988,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5722,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5739,
+        "free_rays": 1619,
+        "geometry_points": 1367,
+        "cleared_samples": 19,
+        "map_revision": 283
+      }
+    },
+    {
+      "sequence": 4989,
+      "state": "tracking",
+      "error": null,
+      "resets": 0,
+      "matched_points": 5716,
+      "input_skipped_scans": 5,
+      "imu_bridged_gaps": 5,
+      "clearing": {
+        "enabled": true,
+        "raw_rays": 5730,
+        "free_rays": 1615,
+        "geometry_points": 1372,
+        "cleared_samples": 48,
+        "map_revision": 284
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-29",
+  "official_and_archive": {
+    "src/livox_ros_driver2": {
+      "unchanged": true,
+      "files": 114
+    },
+    "build/livox-vendor/Livox-SDK2": {
+      "unchanged": true,
+      "files": 239
+    },
+    "archived_files": {
+      "byte_identical": true,
+      "count": 51
+    }
+  },
+  "checks": {
+    "core_and_fusion": {
+      "passed": 36,
+      "log": "/tmp/robonav-native-core-checks.log"
+    },
+    "map_filter_protocol": {
+      "passed": 68,
+      "log": "/tmp/robonav-native-map-checks.log"
+    },
+    "native_cli_pipeline": {
+      "passed": 6,
+      "log": "/tmp/robonav-final-cli-tests.log"
+    },
+    "clippy": "workspace --all-targets -- -D warnings passed"
+  },
+  "arena_simulation": {
+    "passed": true,
+    "native_motor_control_started": false,
+    "ros_required": false,
+    "docker_required": false,
+    "state": "tracking",
+    "processed_scans": 10,
+    "matched_points": 5607,
+    "map_points": 5812,
+    "position_m": [
+      -0.001010140035677869,
+      0.0005900086361444296,
+      5.2689700588935135e-05
+    ],
+    "grid": {
+      "width": 200,
+      "height": 200,
+      "resolution": 0.05,
+      "hit_cells": 721
+    },
+    "program_ids": [
+      "navigation"
+    ]
+  },
+  "active_local_crates": [
+    "point-lio",
+    "map-updates",
+    "observation-filter",
+    "terrain-map",
+    "robonav"
+  ],
+  "ros_dependencies": [],
+  "hardware_sdk_acquisition_implemented": false,
+  "full_autonomous_navigation_implemented": false
+}

@@ -1,0 +1,494 @@
+[
+  {
+    "state": "tracking",
+    "sequence": 14944,
+    "time_ns": 1494400000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.384894152833293,
+      4.627193086272857,
+      0.04192411848952304
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3496,
+      "free_rays": 837,
+      "geometry_points": 1214,
+      "cleared_samples": 124,
+      "map_revision": 10238
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14946,
+    "time_ns": 1494600000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.386404529172638,
+      4.626536763901055,
+      0.04150891687220979
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3502,
+      "free_rays": 844,
+      "geometry_points": 1217,
+      "cleared_samples": 67,
+      "map_revision": 10240
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14947,
+    "time_ns": 1494700000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.386542349598547,
+      4.626666973278157,
+      0.04218064760793051
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3530,
+      "free_rays": 842,
+      "geometry_points": 1235,
+      "cleared_samples": 64,
+      "map_revision": 10241
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14949,
+    "time_ns": 1494900000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.385323524117231,
+      4.625802780693154,
+      0.04210453758035318
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3503,
+      "free_rays": 836,
+      "geometry_points": 1224,
+      "cleared_samples": 37,
+      "map_revision": 10243
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14951,
+    "time_ns": 1495100000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.386200221876339,
+      4.627103231217045,
+      0.04225471915750529
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3516,
+      "free_rays": 840,
+      "geometry_points": 1211,
+      "cleared_samples": 25,
+      "map_revision": 10245
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14952,
+    "time_ns": 1495200000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.386539835514383,
+      4.625308185031686,
+      0.042133683911906326
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3507,
+      "free_rays": 840,
+      "geometry_points": 1221,
+      "cleared_samples": 63,
+      "map_revision": 10246
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14954,
+    "time_ns": 1495400000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.3855485279133175,
+      4.6260898587677985,
+      0.042286695135606935
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3501,
+      "free_rays": 837,
+      "geometry_points": 1214,
+      "cleared_samples": 13,
+      "map_revision": 10248
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14956,
+    "time_ns": 1495600000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.385966388113587,
+      4.626477428572844,
+      0.04291349189500214
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3506,
+      "free_rays": 837,
+      "geometry_points": 1191,
+      "cleared_samples": 35,
+      "map_revision": 10250
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14958,
+    "time_ns": 1495800000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.385456399601618,
+      4.626800247181701,
+      0.04194735852130344
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3495,
+      "free_rays": 837,
+      "geometry_points": 1216,
+      "cleared_samples": 35,
+      "map_revision": 10252
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14959,
+    "time_ns": 1495900000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.384822387283956,
+      4.62533237573666,
+      0.04209433743273554
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3504,
+      "free_rays": 842,
+      "geometry_points": 1220,
+      "cleared_samples": 69,
+      "map_revision": 10253
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14961,
+    "time_ns": 1496100000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.385604337802647,
+      4.628443583813891,
+      0.04230468286971433
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3505,
+      "free_rays": 836,
+      "geometry_points": 1208,
+      "cleared_samples": 30,
+      "map_revision": 10255
+    },
+    "error": null
+  },
+  {
+    "state": "tracking",
+    "sequence": 14963,
+    "time_ns": 1496300000000,
+    "generation": [
+      48,
+      123,
+      215,
+      95,
+      167,
+      43,
+      230,
+      249,
+      158,
+      187,
+      27,
+      213,
+      82,
+      54,
+      175,
+      182
+    ],
+    "resets": 0,
+    "source_epoch": 16234674490,
+    "input_skipped_scans": 6,
+    "imu_bridged_gaps": 6,
+    "position_m": [
+      -5.385907314601839,
+      4.627348535205049,
+      0.042007963079897216
+    ],
+    "clearing": {
+      "enabled": true,
+      "raw_rays": 3518,
+      "free_rays": 839,
+      "geometry_points": 1228,
+      "cleared_samples": 24,
+      "map_revision": 10257
+    },
+    "error": null
+  }
+]

@@ -1,0 +1,4 @@
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running `target/release/examples/terrain_analysis`
+revision=2, columns=225
+assessment=Assessment { status: Blocked, reasons: [LowClearance, BodyObstacle], unknown: [UnobservedBodyVolume], support_height: Some(0.0), observed_clearance: Some(2.0), max_step: Some(0.0), collision_time_range: Some([1.0, 1.0]) }

@@ -1,0 +1,14 @@
+{
+  "state": "tracking",
+  "sequence": 34355,
+  "denoise": "ready",
+  "planning_state": "localization_lost",
+  "control_link": {
+    "state": "online",
+    "transport": "roboctrl_navigation_udp",
+    "reason": null,
+    "command_enabled": false,
+    "control_source": "navigation",
+    "robot_state": "running"
+  }
+}
