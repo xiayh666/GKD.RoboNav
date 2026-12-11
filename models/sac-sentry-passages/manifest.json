@@ -1,0 +1,75 @@
+{
+  "algorithm": "SAC",
+  "actor_sha256": "2dc6eb7d1677d7c6c2b504833d1c1a81dca35dbffc171d7cbba5a434e823f34b",
+  "action_scale": [
+    3.0,
+    3.0,
+    1.5
+  ],
+  "training_robot_radius_m": 0.312,
+  "footprint": {
+    "schema_version": 1,
+    "prototype_sha256": "14219eb31ee91d9a14c95fd734555620249c922c1aeff1f45908008330a7a4d3",
+    "pose": "PROTO neutral articulation, robot translation/rotation removed",
+    "collision_geometry_counts": {
+      "Cylinder": 4,
+      "Coordinate": 9,
+      "Box": 5
+    },
+    "collision_bounds_m": [
+      [
+        -0.29929601714912424,
+        -0.2992960563867103,
+        -2.444800000001024e-05
+      ],
+      [
+        0.299296059869257,
+        0.2992960207337252,
+        0.29817823022
+      ]
+    ],
+    "measured_radius_m": 0.311126983722081,
+    "sampling_bound_m": 0.0002,
+    "radius_m": 0.312,
+    "extra_clearance_m": 0.0,
+    "limitation": "Neutral-pose circular envelope; not an articulation-swept footprint.",
+    "prototype": "/home/xiayh/gkd/gkd_arena/.worktrees/main/assets/robots/infantry/model/ArenaVariant687750179603811209820905812.proto"
+  },
+  "training_max_speed_mps": 3.0,
+  "training_acceleration_mps2": 2.0,
+  "observation": "16D upstream layout; last publication-frame command; virtual yaw; fixed sequential waypoints",
+  "deployment_status": "reverted_after_user_webots_trial",
+  "training_profile": "finite_asymmetric_passages_and_open_goals",
+  "parent_actor_sha256": "25d60a59bad1ead92dba71a7334bc0d15e894325f4ba3d60b5b738d9d32b3257",
+  "reference_actor_sha256": "25d60a59bad1ead92dba71a7334bc0d15e894325f4ba3d60b5b738d9d32b3257",
+  "training_seed": 77,
+  "initialization": "validated parent policy tensors, fresh optimizer/replay; same 16D inputs and action units",
+  "source_sha256": {
+    "train_behavior.py": "470c6a38440da8d48f5105129419075a34cee9a5742a3625f1dc09d4b27abc96",
+    "environment.py": "55c171c820a71337bf232f848fb75f5d7a55d7c843907503eba52e020a583e94",
+    "behavior.py": "6a0feb58a478298fbc2bc245add95547999c05ea6854e75d058aa5e2d3b7bdda"
+  },
+  "retention_anchors_sha256": "9bb1749b72a5b835fc2a592cf574035625fc0ba4ef33819fc12f7b32f4be2824",
+  "retention_source_sha256": "b9bfa3ab1d2b4552e5a75f3e2203cd78b0a6a2fda87e1e9656740986967fbc04",
+  "training_steps": 80000,
+  "export_max_abs_error": 4.604458808898926e-06,
+  "export_test_observations": 512,
+  "training_goal_tolerance_m": 0.3,
+  "selected_checkpoint": "training-runs/sentry-sac-passages-v2/checkpoints/step-80000",
+  "training_steps_executed_this_run": 160000,
+  "expanded_development_families": [
+    "center_straight",
+    "center_turn",
+    "center_zigzag",
+    "short_passage",
+    "partial_wall",
+    "wall_object",
+    "open_goal"
+  ],
+  "final_test_seeds": {
+    "expanded_behavior": 17200,
+    "general": 18300
+  },
+  "selection_review": "Final140: success88->87, collision12->10, open goals20/20 but slower; keep prior model in simulation",
+  "user_trial_feedback": "Previous center-turn model better; passages candidate unusable in this trial"
+}

@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/Rishikesh0523/DRL_Robotics_SAC_PPO",
+  "commit": "2aa8772cf03655660391f303cf17ddf480f1d861",
+  "checkpoint_url": "https://raw.githubusercontent.com/Rishikesh0523/DRL_Robotics_SAC_PPO/2aa8772cf03655660391f303cf17ddf480f1d861/models/sac_best.zip",
+  "checkpoint_sha256": "418c2878efb76be1a1c222fef310c210fb52f1e5a5f16b3a30620d0f371db37f",
+  "actor_sha256": "05caa4e9af7bdfa808d61eb25a3cd28c193563710530f6c00d9be384d5aa83d2",
+  "algorithm": "SAC",
+  "sb3_version": "2.9.0",
+  "export_max_abs_error": 2.8908252716064453e-06,
+  "export_test_observations": 512,
+  "graph": "16 -> Linear(256) -> ReLU -> Linear(256) -> ReLU -> Linear(3) -> tanh",
+  "action_scale": [
+    0.75,
+    0.75,
+    1.5
+  ],
+  "training_robot_radius_m": 0.17,
+  "training_control_period_s": 0.12,
+  "training_steps": 280000,
+  "observation": [
+    "10 sector minimum ranges, metres",
+    "goal distance, metres",
+    "goal bearing, radians",
+    "last commanded vx, vy, omega",
+    "last commanded planar speed"
+  ],
+  "deployment": "Frozen deterministic mean policy; no training or ROS dependency. See Arena doc/navigation-sac."
+}

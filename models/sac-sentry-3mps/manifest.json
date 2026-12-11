@@ -1,0 +1,75 @@
+{
+  "algorithm": "SAC",
+  "actor_sha256": "1d813f309535c011f9ccb569d9a38a5ebec9f42f7695ae040b14f76e076fe1d9",
+  "action_scale": [
+    3.0,
+    3.0,
+    1.5
+  ],
+  "training_robot_radius_m": 0.312,
+  "footprint": {
+    "schema_version": 1,
+    "prototype_sha256": "14219eb31ee91d9a14c95fd734555620249c922c1aeff1f45908008330a7a4d3",
+    "pose": "PROTO neutral articulation, robot translation/rotation removed",
+    "collision_geometry_counts": {
+      "Cylinder": 4,
+      "Coordinate": 9,
+      "Box": 5
+    },
+    "collision_bounds_m": [
+      [
+        -0.29929601714912424,
+        -0.2992960563867103,
+        -2.444800000001024e-05
+      ],
+      [
+        0.299296059869257,
+        0.2992960207337252,
+        0.29817823022
+      ]
+    ],
+    "measured_radius_m": 0.311126983722081,
+    "sampling_bound_m": 0.0002,
+    "radius_m": 0.312,
+    "extra_clearance_m": 0.0,
+    "limitation": "Neutral-pose circular envelope; not an articulation-swept footprint.",
+    "prototype": "/home/xiayh/gkd/gkd_arena/.worktrees/main/assets/robots/infantry/model/ArenaVariant687750179603811209820905812.proto"
+  },
+  "training_max_speed_mps": 3.0,
+  "training_acceleration_mps2": 2.0,
+  "observation": "16D upstream layout; last publication-frame command; virtual yaw; fixed sequential waypoints",
+  "deployment_status": "offline_candidate_not_deployed; development corridor collision remains; Webots unverified",
+  "source": "/home/xiayh/gkd/GKD.RoboNav/training-runs/sentry-sac-3mps-v2/stage-3mps.zip",
+  "checkpoint_sha256": "b63078bb59d6ca84c668f31c191f9b95d97a361db6965d29b1d2b795162f93bc",
+  "initialization": "previous 3m/s candidate full policy tensors; unchanged action units; fresh optimizer/replay",
+  "training_steps": 120000,
+  "seed": 17,
+  "export_max_abs_error": 7.420778274536133e-06,
+  "export_test_observations": 512,
+  "total_posttraining_steps": 280000,
+  "development_evaluation": {
+    "episodes": 18,
+    "completed": 17,
+    "collisions": 1
+  },
+  "independent_evaluation": {
+    "baseline": {
+      "episodes": 60,
+      "success_rate": 0.0,
+      "collision_rate": 0.16666666666666666,
+      "successful_mean_time_s": null,
+      "peak_speed_mps": 1.0605636051789253
+    },
+    "candidate": {
+      "episodes": 60,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "successful_mean_time_s": 12.22125792024776,
+      "peak_speed_mps": 2.9869616846011517
+    },
+    "test_scope": "60 cases: six scenario families x ten fresh geometry/yaw/dynamics seeds; not used for training or development feedback",
+    "seed": 12300,
+    "model_sha256": "1d813f309535c011f9ccb569d9a38a5ebec9f42f7695ae040b14f76e076fe1d9",
+    "radius_m": 0.312
+  }
+}

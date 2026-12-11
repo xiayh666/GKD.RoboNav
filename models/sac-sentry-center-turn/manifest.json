@@ -1,0 +1,71 @@
+{
+  "algorithm": "SAC",
+  "actor_sha256": "25d60a59bad1ead92dba71a7334bc0d15e894325f4ba3d60b5b738d9d32b3257",
+  "action_scale": [
+    3.0,
+    3.0,
+    1.5
+  ],
+  "training_robot_radius_m": 0.312,
+  "footprint": {
+    "schema_version": 1,
+    "prototype_sha256": "14219eb31ee91d9a14c95fd734555620249c922c1aeff1f45908008330a7a4d3",
+    "pose": "PROTO neutral articulation, robot translation/rotation removed",
+    "collision_geometry_counts": {
+      "Cylinder": 4,
+      "Coordinate": 9,
+      "Box": 5
+    },
+    "collision_bounds_m": [
+      [
+        -0.29929601714912424,
+        -0.2992960563867103,
+        -2.444800000001024e-05
+      ],
+      [
+        0.299296059869257,
+        0.2992960207337252,
+        0.29817823022
+      ]
+    ],
+    "measured_radius_m": 0.311126983722081,
+    "sampling_bound_m": 0.0002,
+    "radius_m": 0.312,
+    "extra_clearance_m": 0.0,
+    "limitation": "Neutral-pose circular envelope; not an articulation-swept footprint.",
+    "prototype": "/home/xiayh/gkd/gkd_arena/.worktrees/main/assets/robots/infantry/model/ArenaVariant687750179603811209820905812.proto"
+  },
+  "training_max_speed_mps": 3.0,
+  "training_acceleration_mps2": 2.0,
+  "observation": "16D upstream layout; last publication-frame command; virtual yaw; fixed sequential waypoints",
+  "deployment_status": "configured_for_webots_trial_physical_acceptance_pending",
+  "training_profile": "corridor_center_and_turn_braking_v3_incoming",
+  "parent_actor_sha256": "7404059f3514e85a34f0cbc151fdada201546b8646e5a288f475005ea4ce2102",
+  "reference_actor_sha256": "1d813f309535c011f9ccb569d9a38a5ebec9f42f7695ae040b14f76e076fe1d9",
+  "training_seed": 57,
+  "initialization": "validated parent policy tensors, fresh optimizer/replay; same 16D inputs and action units",
+  "source_sha256": {
+    "train_behavior.py": "2fb2b8008c64348c67336ff9e096b172c79e76e78e7e34bebc918a72059bc034",
+    "environment.py": "0577a82ce841a926d7bb3af686b0f0f14ec9995cc95a3c34991684c0a15fbc11",
+    "behavior.py": "e6748a8749dbea4ac3f7e72310b4806b5000266972bf6c56e2c4f9607f549394"
+  },
+  "training_steps": 90000,
+  "export_max_abs_error": 8.393079042434692e-06,
+  "export_test_observations": 512,
+  "training_goal_tolerance_m": 0.3,
+  "selected_checkpoint": "training-runs/sentry-sac-center-turn-v3/checkpoints/step-90000",
+  "selected_lineage_steps": [
+    200000,
+    60000,
+    90000
+  ],
+  "total_behavior_steps_executed": 440000,
+  "selection_seeds": [
+    13200,
+    14200
+  ],
+  "final_test_seeds": {
+    "behavior": 15200,
+    "general": 16300
+  }
+}
